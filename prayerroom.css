@@ -1,0 +1,57 @@
+
+/* Our Little World - Embedded Prayer Room */
+
+.prayer-room-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.prayer-room-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.prayer-room-heading h1 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 12px;
+}
+
+.prayer-room-heading p {
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.prayer-room-frame {
+  width: 100%;
+  height: 900px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(104, 77, 85, 0.2);
+  background: #fff;
+}
+
+.prayer-room-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.prayer-room-fallback {
+  text-align: center;
+  margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .prayer-room-section {
+    padding: 10px;
+  }
+
+  .prayer-room-frame {
+    height: 800px;
+  }
+}
+

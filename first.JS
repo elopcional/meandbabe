@@ -341,9 +341,9 @@ function changeImage(direction) {
     displayImage();
 }
 
-// Close image viewer
-function closeLightbox() {
 
+// Close image viewer
+function closeImageViewer() {
     document.getElementById("lightbox").classList.remove("active");
 }
 
@@ -355,7 +355,7 @@ document.addEventListener("keydown", function(event) {
     if (!lightbox.classList.contains("active")) return;
 
     if (event.key === "Escape") {
-        closeLightbox();
+        closeImageViewer();
     }
 
     if (event.key === "ArrowRight") {
