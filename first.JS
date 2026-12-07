@@ -367,39 +367,3 @@ document.addEventListener("keydown", function(event) {
     }
 
 });
-
-
-
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyCsuvpY___cUsNOy8jMlxWUeDTYAXP0fPw",
-  authDomain: "meandbabe-faf4e.firebaseapp.com",
-  projectId: "meandbabe-faf4e",
-  storageBucket: "meandbabe-faf4e.firebasestorage.app",
-  messagingSenderId: "354205546132",
-  appId: "1:354205546132:web:7034eda01f82a384ea2681",
-  measurementId: "G-TDWC3C72JY"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-
-//vite configuration 
-import { defineConfig } from 'vite'
-import tailwindcss from '@tailwindcss/vite'
-
-export default defineConfig({
-    plugins: [
-        tailwindcss(),
-    ],
-})
-
-

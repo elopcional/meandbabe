@@ -324,27 +324,22 @@
     </script>
 
 
-<script src="translations.js"></script>
 <script src="translations1.js"></script>
 </body>
 </html>
 
 
-
 <!-- ACTIVE PAGE IDENTIFICATION -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-
     const navigation = document.getElementById("mainNavigation");
 
     if (!navigation) return;
 
     const links = navigation.querySelectorAll(".nav-link:not(.disabled)");
-
     const currentPage = window.location.pathname.split("/").pop();
 
     links.forEach(link => {
-
         const linkPage = new URL(link.href).pathname.split("/").pop();
 
         if (linkPage === currentPage) {
@@ -354,55 +349,18 @@ document.addEventListener("DOMContentLoaded", function () {
             link.classList.remove("active");
             link.removeAttribute("aria-current");
         }
-
     });
-
 });
 </script>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Shared JavaScript -->
+<script src="first.JS"></script>
+<script src="translations1.js"></script>
+<script src="javascriptLanguage.js"></script>
 
 </body>
 </html>
 
-   
-
-     <script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const navigation = document.getElementById("mainNavigation");
-
-    if (!navigation) return;
-
-    const links = navigation.querySelectorAll(".nav-link:not(.disabled)");
-
-    const currentPage = window.location.pathname.split("/").pop();
-
-    links.forEach(link => {
-
-        const linkPage = new URL(link.href).pathname.split("/").pop();
-
-        if (linkPage === currentPage) {
-            link.classList.add("active");
-            link.setAttribute("aria-current", "page");
-        } else {
-            link.classList.remove("active");
-            link.removeAttribute("aria-current");
-        }
-
-    });
-
-});
-</script>
-
-
-
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-   <!-- some JavaScript-->
-     <script src="first.JS"></script>
-
-    <!-- Shared Translation JavaScript -->
-    <script src="translations1.js"></script>
-     <script src="javascriptLanguage.js"></script>
-</body>
-</html>
