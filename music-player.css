@@ -1,0 +1,107 @@
+/* Our Little World — romantic floating music player */
+
+.music-player {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 15px 11px 11px;
+    border: 1px solid rgba(255, 220, 230, 0.45);
+    border-radius: 50px;
+    background: rgba(65, 42, 57, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 28px rgba(30, 15, 28, 0.22);
+    color: #fff5f8;
+    font-family: inherit;
+}
+
+.music-toggle {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 225, 235, 0.65);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #e9a6bb, #b8799a);
+    color: #482b40;
+    font-size: 23px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.music-toggle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(242, 174, 198, 0.45);
+}
+
+.music-player-details {
+    min-width: 115px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.music-player-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.music-volume-label {
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.music-volume {
+    width: 115px;
+    height: 4px;
+    accent-color: #e9a6bb;
+    cursor: pointer;
+}
+
+.music-player.is-playing .music-icon {
+    animation: music-note-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes music-note-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+@media (max-width: 480px) {
+    .music-player {
+        right: 12px;
+        bottom: 12px;
+        gap: 9px;
+        padding: 9px 12px 9px 9px;
+    }
+
+    .music-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .music-player-details {
+        min-width: 100px;
+    }
+
+    .music-volume {
+        width: 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-player.is-playing .music-icon {
+        animation: none;
+    }
+
+    .music-toggle {
+        transition: none;
+    }
+}

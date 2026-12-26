@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me+Babe</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- My Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+ <link rel="icon" type="image/svg+xml" href="./assets/favicon-xOv1WjQY.ico">
+  <script type="module" crossorigin src="./assets/scroll-reveal-CGJK9w_-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/scroll-reveal-D7DVnhKt.css">
+  <link rel="stylesheet" crossorigin href="./assets/music-player-BSlcQpaB.css">
+</head>
+<body>
+<ul class="nav nav-tabs" id="mainNavigation">
+
+  <li class="nav-item">
+    <a class="nav-link" href="first.html">Home – Our Little World</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="OurloveStory.html">Our Love Story</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="Memories&Galery.html">Memories & Gallery</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="Loveletters.html">Love Letters</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="Ourdreams&bucketList.html">Our Dreams & Bucket List</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="OurSpecialDates.html">Our Special Dates</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="OurPlaylist.html">Our Playlist</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="QuestionsForTwo.html">Questions for Two</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link disabled" aria-disabled="true">❤️❤️❤️</a>
+  </li>
+
+</ul>
+
+    
+
+</div>
+
+   <!-- ================================== -->
+    <!-- LANGUAGE SELECTOR -->
+    <!-- ================================== -->
+
+    <div class="language-wrapper">
+
+        <button
+            type="button"
+            class="language-btn"
+            id="languageBtn"
+            aria-expanded="false"
+            aria-controls="languageMenu">
+
+            <span class="language-icon">🌐</span>
+            <span id="currentLanguage">English</span>
+            <span class="dropdown-arrow">⌄</span>
+
+        </button>
+
+        <div class="language-menu" id="languageMenu">
+
+            <button type="button" class="language-option" data-lang="en">
+                🇬🇧 English
+            </button>
+
+            <button type="button" class="language-option" data-lang="ko">
+                🇰🇷 한국어
+            </button>
+
+            <button type="button" class="language-option" data-lang="es">
+                🇪🇸 Español
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+ 
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navigation = document.getElementById("mainNavigation");
+
+    if (!navigation) return;
+
+    const links = navigation.querySelectorAll(".nav-link:not(.disabled)");
+
+    const currentPage = window.location.pathname.split("/").pop();
+
+    links.forEach(link => {
+
+        const linkPage = new URL(link.href).pathname.split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.classList.remove("active");
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+});
+
+</script>
+  <!-- some JavaScript-->
+<script src="first.JS"></script>
+<script src="translations1.js"></script>
+<script src="javascriptLanguage.js"></script>
+
+<!-- Our Little World — homepage music player -->
+<div id="our-world-music-player" class="music-player">
+    <audio id="our-world-audio" src="./assets/firstSong-GfECQmVx.m4a" loop preload="metadata"></audio>
+
+    <button
+        id="music-toggle"
+        class="music-toggle"
+        type="button"
+        aria-label="Play background music"
+        aria-pressed="false"
+        title="Play music">
+        <span class="music-icon" aria-hidden="true">♫</span>
+    </button>
+
+    <div class="music-player-details">
+        <span class="music-player-title">Our Little Melody</span>
+        <label class="music-volume-label" for="music-volume">Volume</label>
+        <input
+            id="music-volume"
+            class="music-volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.35"
+            aria-label="Music volume">
+    </div>
+</div>
+
+<script src="music-player.js"></script>
+
+</body>
+</html>

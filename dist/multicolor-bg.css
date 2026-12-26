@@ -1,0 +1,49 @@
+/* Animated multicolor background for OurloveStory.html */
+html,
+body {
+    background: transparent !important;
+    background-image: none !important;
+    min-height: 100vh;
+}
+
+html > body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-color: #1c1333;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 79, 154, 0.72), transparent 46%),
+        radial-gradient(circle at 88% 22%, rgba(64, 180, 255, 0.68), transparent 48%),
+        radial-gradient(circle at 78% 84%, rgba(255, 196, 77, 0.62), transparent 50%),
+        radial-gradient(circle at 20% 86%, rgba(152, 86, 255, 0.68), transparent 50%),
+        linear-gradient(135deg, #2b133d 0%, #152b4f 50%, #44163b 100%);
+    background-size: 220% 220%;
+    animation: story-multicolor-shift 16s ease-in-out infinite alternate;
+}
+
+body main,
+body .story-container,
+body section:not(.card):not(.photo-card) {
+    background-color: transparent !important;
+}
+
+@keyframes story-multicolor-shift {
+    0% {
+        background-position: 0% 10%;
+    }
+    50% {
+        background-position: 100% 70%;
+    }
+    100% {
+        background-position: 20% 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html > body::before {
+        animation: none;
+        background-position: 50% 50%;
+    }
+}

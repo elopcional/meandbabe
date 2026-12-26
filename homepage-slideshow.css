@@ -1,0 +1,74 @@
+/* Our Little World — homepage romantic photo slideshow */
+
+.homepage-slideshow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: #392b35;
+}
+
+.homepage-slideshow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(28, 12, 25, 0.38),
+        rgba(45, 20, 36, 0.25)
+    );
+}
+
+.homepage-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1);
+    transition: opacity 2s ease-in-out;
+    will-change: opacity, transform;
+    z-index: 0;
+}
+
+.homepage-slide.is-active {
+    opacity: 1;
+    animation: homepage-gentle-zoom 12s ease-in-out forwards;
+    z-index: 1;
+}
+
+@keyframes homepage-gentle-zoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .homepage-slide.is-active {
+        animation: none;
+    }
+
+    .homepage-slide {
+        transition: opacity 0.5s ease;
+    }
+}
+
+.homepage-fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .homepage-fireworks {
+        display: none;
+    }
+}

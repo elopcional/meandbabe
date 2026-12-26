@@ -14,6 +14,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "postbuild": "python3 -c 'import shutil, pathlib; root = pathlib.Path(\".\"); dist = root / \"dist\"; pics_dst = dist / \"pictures\"; shutil.rmtree(pics_dst, ignore_errors=True); shutil.copytree(root / \"pictures\", pics_dst); audio_src = root / \"audio\"; audio_dst = dist / \"audio\"; shutil.rmtree(audio_dst, ignore_errors=True); audio_src.exists() and shutil.copytree(audio_src, audio_dst); [shutil.copy2(root / f, dist / f) for f in (\"homepage-slideshow.js\", \"homepage-fireworks.js\", \"homepage-ambient-bg.css\", \"multicolor-bg.css\", \"puzzle-dates.css\") if (root / f).exists()]'"
   }
 }

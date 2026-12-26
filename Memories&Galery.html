@@ -20,9 +20,13 @@
      <link rel="stylesheet" href="third.css">
 
     <link rel="icon" type="image/svg+xml" href="./favicon/favicon.ico">
+    <link rel="stylesheet" href="scroll-reveal.css">
+    <script type="module" src="scroll-reveal.js"></script>
+    <link rel="stylesheet" href="./multicolor-bg.css">
+    <link rel="stylesheet" href="./puzzle-dates.css">
 </head>
 
-<body>
+<body class="multicolor-story-bg">
 
     <!-- ================================== -->
     <!-- NAVIGATION MENU -->
@@ -30,57 +34,57 @@
 
     <ul class="nav nav-tabs" id="mainNavigation">
 
-        <li class="nav-item">
+        <li class="nav-item puzzle-tile">
             <a class="nav-link" href="first.html" data-translate="home">
                 Home – Our Little World
             </a>
         </li>
 
-        <li class="nav-item">
+        <li class="nav-item puzzle-tile">
             <a class="nav-link" href="OurloveStory.html" data-translate="story">
                 Our Love Story
             </a>
         </li>
 
-        <li class="nav-item">
+        <li class="nav-item puzzle-tile">
             <a class="nav-link active" href="Memories&Galery.html"
                data-translate="memories" aria-current="page">
                 Memories & Gallery
             </a>
         </li>
 
-        <li class="nav-item">
+        <li class="nav-item puzzle-tile">
             <a class="nav-link" href="Loveletters.html" data-translate="letters">
                 Love Letters
             </a>
         </li>
 
-        <li class="nav-item">
+        <li class="nav-item puzzle-tile">
             <a class="nav-link" href="Ourdreams&bucketList.html" data-translate="dreams">
                 Our Dreams & Bucket List
             </a>
         </li>
 
     
-        <li class="nav-item">
+        <li class="nav-item puzzle-tile">
             <a class="nav-link" href="OurSpecialDates.html" data-translate="dates">
                 Our Special Dates
             </a>
         </li>
 
-        <li class="nav-item">
+        <li class="nav-item puzzle-tile">
             <a class="nav-link" href="OurPlaylist.html" data-translate="playlist">
                 Our Playlist
             </a>
         </li>
 
-        <li class="nav-item">
+        <li class="nav-item puzzle-tile">
             <a class="nav-link" href="QuestionsForTwo.html" data-translate="questions">
                 Questions for Two
             </a>
         </li>
 
-        <li class="nav-item">
+        <li class="nav-item puzzle-tile">
             <a class="nav-link disabled" aria-disabled="true">
                 ❤️❤️❤️
             </a>
@@ -148,7 +152,40 @@
 </header>
 
 <!-- ================================== -->
-    <!-- ORIGINAL GALLERY IMAGES -->
+    <!-- PRIVATE MEMORY UPLOAD CONTROLS -->
+<div class="gallery-upload-panel">
+    <div class="gallery-actions">
+        <label for="imageUpload" class="upload-button">
+            + Add Our Memories
+        </label>
+        <input
+            type="file"
+            id="imageUpload"
+            accept="image/*"
+            multiple
+            hidden
+        >
+        <select id="memoryCategory" aria-label="Choose a memory category">
+            <option value="dates">Our Dates</option>
+            <option value="adventures">Adventures</option>
+            <option value="special">Special Occasions</option>
+            <option value="everyday" selected>Everyday Moments</option>
+        </select>
+    </div>
+    <p id="uploadStatus" role="status" aria-live="polite">
+        Choose photos from your device to add them to your gallery ❤️
+    </p>
+</div>
+
+<nav class="filter-buttons" aria-label="Filter memories">
+    <button type="button" class="filter-btn active" data-filter="all">All Memories</button>
+    <button type="button" class="filter-btn" data-filter="dates">Our Dates</button>
+    <button type="button" class="filter-btn" data-filter="adventures">Adventures</button>
+    <button type="button" class="filter-btn" data-filter="special">Special Occasions</button>
+    <button type="button" class="filter-btn" data-filter="everyday">Everyday Moments</button>
+</nav>
+
+<!-- ORIGINAL GALLERY IMAGES -->
     <!-- ================================== -->
 
     <section class="gallery-grid" id="galleryGrid">
@@ -156,7 +193,7 @@
 
         <!-- OUR DATES -->
 
-        <article class="gallery-item" data-category="dates">
+        <article class="gallery-item puzzle-tile" data-category="dates">
 
             <img src="./pictures/image2.jpg"
                  alt="Our special date">
@@ -176,7 +213,7 @@
         </article>
 
 
-        <article class="gallery-item" data-category="dates">
+        <article class="gallery-item puzzle-tile" data-category="dates">
 
             <img src="./pictures/image7.JPEG"
                  alt="A moment together">
@@ -198,7 +235,7 @@
 
         <!-- ADVENTURES -->
 
-        <article class="gallery-item" data-category="adventures">
+        <article class="gallery-item puzzle-tile" data-category="adventures">
 
             <img src="./pictures/visiting the world.jpg"
                  alt="Our adventure">
@@ -220,7 +257,7 @@
 
         <!-- SPECIAL OCCASIONS -->
 
-        <article class="gallery-item" data-category="special">
+        <article class="gallery-item puzzle-tile" data-category="special">
 
             <img src="./pictures/image9.jpg"
                  alt="Special celebration">
@@ -242,7 +279,7 @@
 
         <!-- EVERYDAY MOMENTS -->
 
-        <article class="gallery-item" data-category="everyday">
+        <article class="gallery-item puzzle-tile" data-category="everyday">
 
             <img src="./pictures/image8.JPG"
                  alt="Everyday memory">

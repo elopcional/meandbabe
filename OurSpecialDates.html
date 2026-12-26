@@ -18,70 +18,105 @@
      <link rel="stylesheet" href="./imageSize.css">
         <link rel="stylesheet" href="./prayerroom.css">
      <link rel="icon" type="image/svg+xml" href="./favicon/favicon.ico">
+    <link rel="stylesheet" href="scroll-reveal.css">
+    <script type="module" src="scroll-reveal.js"></script>
+    <link rel="stylesheet" href="./multicolor-bg.css">
+    <link rel="stylesheet" href="./puzzle-dates.css">
 </head>
 
-<body>
+<body class="multicolor-story-bg">
 
     <!-- Navigation Menu -->
-    <ul class="nav nav-tabs" id="mainNavigation">
+    <div class="puzzle-dates-grid" class="nav nav-tabs" id="mainNavigation">
 
-        <li class="nav-item">
+        <div class="puzzle-tile" class="nav-item">
             <a class="nav-link" href="first.html" data-translate="home">
                 Home – Our Little World
             </a>
-        </li>
+        </div>
 
-        <li class="nav-item">
+        <div class="puzzle-tile" class="nav-item">
             <a class="nav-link" href="OurloveStory.html" data-translate="story">
                 Our Love Story
             </a>
-        </li>
+        </div>
 
-        <li class="nav-item">
+        <div class="puzzle-tile" class="nav-item">
             <a class="nav-link" href="Memories&Galery.html" data-translate="memories">
                 Memories & Gallery
             </a>
-        </li>
+        </div>
 
-        <li class="nav-item">
+        <div class="puzzle-tile" class="nav-item">
             <a class="nav-link" href="Loveletters.html" data-translate="letters">
                 Love Letters
             </a>
-        </li>
+        </div>
 
-        <li class="nav-item">
+        <div class="puzzle-tile" class="nav-item">
             <a class="nav-link" href="Ourdreams&bucketList.html" data-translate="dreams">
                 Our Dreams & Bucket List
             </a>
-        </li>
+        </div>
 
 
-        <li class="nav-item">
+        <div class="puzzle-tile" class="nav-item">
             <a class="nav-link active"
                href="OurSpecialDates.html"
                aria-current="page"
                data-translate="dates">
                 Our Special Dates
             </a>
-        </li>
+        </div>
 
-        <li class="nav-item">
+        <div class="puzzle-tile" class="nav-item">
             <a class="nav-link" href="OurPlaylist.html" data-translate="playlist">
                 Our Playlist
             </a>
-        </li>
+        </div>
 
-        <li class="nav-item">
+        <div class="puzzle-tile" class="nav-item">
             <a class="nav-link" href="QuestionsForTwo.html" data-translate="questions">
                 Questions for Two
             </a>
-        </li>
+        </div>
 
-        <li class="nav-item">
+        <div class="puzzle-tile" class="nav-item">
             <a class="nav-link disabled" aria-disabled="true">❤️❤️❤️</a>
-        </li>
+        </div>
 
-    </ul>
+    </div>
+
+<section id="special-dates-song-player" class="container my-4" style="max-width: 640px;">
+    <div class="p-3 rounded-3" style="background: rgba(20, 14, 28, 0.72); backdrop-filter: blur(8px); color: #fff;">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <div id="special-dates-track-title" class="fw-semibold">Until I Found You — Stephen Sanchez &amp; Em Beihold</div>
+            <select id="special-dates-track-select" class="form-select form-select-sm" style="width: auto; background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25);">
+                <option value="./audio/Until%20I%20found%20you.m4a" data-title="Until I Found You — Stephen Sanchez &amp; Em Beihold" selected>Until I Found You</option>
+                <option value="./audio/perfect.m4a" data-title="Perfect">Perfect</option>
+            </select>
+        </div>
+        <audio id="special-dates-audio" controls preload="metadata" class="w-100" src="./audio/Until%20I%20found%20you.m4a">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    <script>
+        (() => {
+            const select = document.getElementById("special-dates-track-select");
+            const audio = document.getElementById("special-dates-audio");
+            const title = document.getElementById("special-dates-track-title");
+            if (!select || !audio || !title) return;
+            select.addEventListener("change", () => {
+                const opt = select.selectedOptions[0];
+                const wasPlaying = !audio.paused;
+                audio.src = select.value;
+                if (opt?.dataset.title) title.textContent = opt.dataset.title;
+                audio.load();
+                if (wasPlaying) audio.play().catch(() => {});
+            });
+        })();
+    </script>
+</section>
 
 
   <!-- ================================== -->

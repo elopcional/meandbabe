@@ -1,0 +1,119 @@
+/* Our Little World — gentle scroll reveal */
+
+html.scroll-reveal-enabled .scroll-reveal-item {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 700ms ease,
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+html.scroll-reveal-enabled .scroll-reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.scroll-reveal-enabled .scroll-reveal-item,
+    html.scroll-reveal-enabled .scroll-reveal-item.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+}
+
+/* Our Little World — romantic animated background */
+
+body {
+    isolation: isolate;
+}
+
+.romantic-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(244, 180, 197, 0.09), transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(151, 111, 157, 0.09), transparent 45%);
+}
+
+.floating-heart,
+.floating-particle {
+    position: absolute;
+    bottom: -45px;
+    left: var(--left);
+    pointer-events: none;
+    animation: olw-float-up var(--duration) var(--delay) linear infinite;
+    will-change: transform, opacity;
+}
+
+.floating-heart {
+    color: rgba(244, 174, 195, 0.42);
+    font-size: var(--size);
+    text-shadow: 0 0 12px rgba(235, 150, 180, 0.35);
+}
+
+.floating-particle {
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: rgba(255, 224, 235, 0.7);
+    box-shadow: 0 0 10px 2px rgba(255, 190, 215, 0.35);
+    animation-name: olw-particle-float;
+}
+
+@keyframes olw-float-up {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 0.75;
+    }
+
+    85% {
+        opacity: 0.55;
+    }
+
+    100% {
+        transform: translate3d(var(--drift), -115vh, 0) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+@keyframes olw-particle-float {
+    0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: translate3d(var(--drift), -110vh, 0);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-heart,
+    .floating-particle {
+        animation: none;
+        display: none;
+    }
+
+    .romantic-background {
+        background: none;
+    }
+}

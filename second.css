@@ -726,3 +726,91 @@ body {
 #mainNavigation .nav-link:hover:not(.disabled) {
     color: #ffdf00;
 }
+/* ==========================================
+   MEMORIES & GALLERY — LOCAL PHOTO UPLOADS
+   ========================================== */
+
+.gallery-upload-panel {
+    width: 90%;
+    max-width: 1100px;
+    margin: 25px auto 20px;
+    padding: 22px;
+    border: 1px solid rgba(233, 181, 192, 0.45);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.gallery-upload-panel .gallery-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0;
+}
+
+.gallery-upload-panel .upload-button {
+    margin: 0;
+    text-align: center;
+}
+
+#memoryCategory {
+    min-height: 46px;
+    padding: 11px 16px;
+    border: 1px solid #edc3ca;
+    border-radius: 25px;
+    background: #fff8fa;
+    color: #49383b;
+    font: inherit;
+    cursor: pointer;
+    outline-offset: 3px;
+}
+
+#uploadStatus {
+    margin: 15px 0 0;
+    color: #f3dce2;
+    font-size: 0.92rem;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.gallery-upload-panel + .filter-buttons {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto 30px;
+}
+
+.filter-btn {
+    font: inherit;
+}
+
+.gallery-item[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .gallery-upload-panel {
+        width: 92%;
+        padding: 17px 13px;
+    }
+
+    .gallery-upload-panel .gallery-actions {
+        flex-direction: column;
+    }
+
+    .gallery-upload-panel .upload-button,
+    #memoryCategory {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .gallery-upload-panel + .filter-buttons {
+        width: 92%;
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 13px;
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Me+Babe | Our Special Dates</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- My Custom CSS -->
+     <link rel="icon" type="image/svg+xml" href="./assets/favicon-xOv1WjQY.ico">
+  <script type="module" crossorigin src="./assets/scroll-reveal-CGJK9w_-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/scroll-reveal-D7DVnhKt.css">
+  <link rel="stylesheet" crossorigin href="./assets/specialDates-B8SnPgI6.css">
+  <link rel="stylesheet" crossorigin href="./assets/third-BiDGEGzE.css">
+  <link rel="stylesheet" crossorigin href="./assets/imageSize-Blu9hUwK.css">
+  <link rel="stylesheet" crossorigin href="./assets/multicolor-bg-Biwh25s5.css">
+  <link rel="stylesheet" crossorigin href="./assets/puzzle-dates-Bi2F_8cy.css">
+</head>
+
+<body class="multicolor-story-bg">
+
+    <!-- Navigation Menu -->
+    <div class="puzzle-dates-grid" class="nav nav-tabs" id="mainNavigation">
+
+        <div class="puzzle-tile" class="nav-item">
+            <a class="nav-link" href="first.html" data-translate="home">
+                Home – Our Little World
+            </a>
+        </div>
+
+        <div class="puzzle-tile" class="nav-item">
+            <a class="nav-link" href="OurloveStory.html" data-translate="story">
+                Our Love Story
+            </a>
+        </div>
+
+        <div class="puzzle-tile" class="nav-item">
+            <a class="nav-link" href="Memories&Galery.html" data-translate="memories">
+                Memories & Gallery
+            </a>
+        </div>
+
+        <div class="puzzle-tile" class="nav-item">
+            <a class="nav-link" href="Loveletters.html" data-translate="letters">
+                Love Letters
+            </a>
+        </div>
+
+        <div class="puzzle-tile" class="nav-item">
+            <a class="nav-link" href="Ourdreams&bucketList.html" data-translate="dreams">
+                Our Dreams & Bucket List
+            </a>
+        </div>
+
+
+        <div class="puzzle-tile" class="nav-item">
+            <a class="nav-link active"
+               href="OurSpecialDates.html"
+               aria-current="page"
+               data-translate="dates">
+                Our Special Dates
+            </a>
+        </div>
+
+        <div class="puzzle-tile" class="nav-item">
+            <a class="nav-link" href="OurPlaylist.html" data-translate="playlist">
+                Our Playlist
+            </a>
+        </div>
+
+        <div class="puzzle-tile" class="nav-item">
+            <a class="nav-link" href="QuestionsForTwo.html" data-translate="questions">
+                Questions for Two
+            </a>
+        </div>
+
+        <div class="puzzle-tile" class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">❤️❤️❤️</a>
+        </div>
+
+    </div>
+
+<section id="special-dates-song-player" class="container my-4" style="max-width: 640px;">
+    <div class="p-3 rounded-3" style="background: rgba(20, 14, 28, 0.72); backdrop-filter: blur(8px); color: #fff;">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <div id="special-dates-track-title" class="fw-semibold">Until I Found You — Stephen Sanchez &amp; Em Beihold</div>
+            <select id="special-dates-track-select" class="form-select form-select-sm" style="width: auto; background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25);">
+                <option value="./audio/Until%20I%20found%20you.m4a" data-title="Until I Found You — Stephen Sanchez &amp; Em Beihold" selected>Until I Found You</option>
+                <option value="./audio/perfect.m4a" data-title="Perfect">Perfect</option>
+            </select>
+        </div>
+        <audio id="special-dates-audio" controls preload="metadata" class="w-100" src="./assets/Until%20I%20found%20you-Dw7cUeXr.m4a">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    <script>
+        (() => {
+            const select = document.getElementById("special-dates-track-select");
+            const audio = document.getElementById("special-dates-audio");
+            const title = document.getElementById("special-dates-track-title");
+            if (!select || !audio || !title) return;
+            select.addEventListener("change", () => {
+                const opt = select.selectedOptions[0];
+                const wasPlaying = !audio.paused;
+                audio.src = select.value;
+                if (opt?.dataset.title) title.textContent = opt.dataset.title;
+                audio.load();
+                if (wasPlaying) audio.play().catch(() => {});
+            });
+        })();
+    </script>
+</section>
+
+
+  <!-- ================================== -->
+    <!-- LANGUAGE SELECTOR -->
+    <!-- ================================== -->
+
+    <div class="language-wrapper">
+
+        <button
+            type="button"
+            class="language-btn"
+            id="languageBtn"
+            aria-expanded="false"
+            aria-controls="languageMenu">
+
+            <span class="language-icon">🌐</span>
+            <span id="currentLanguage">English</span>
+            <span class="dropdown-arrow">⌄</span>
+
+        </button>
+
+        <div class="language-menu" id="languageMenu">
+
+            <button type="button" class="language-option" data-lang="en">
+                🇬🇧 English
+            </button>
+
+            <button type="button" class="language-option" data-lang="ko">
+                🇰🇷 한국어
+            </button>
+
+            <button type="button" class="language-option" data-lang="es">
+                🇪🇸 Español
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <main class="story-content">
+
+        <!-- Main Image -->
+        <div class="image-container">
+            <img src="./assets/important%20dates-D3xclNqy.png" alt="Our Special dates">
+        </div>
+
+
+        <!-- Dates Introduction -->
+        <div class="dates-content">
+
+            <h2 data-translate="datesHeadline">
+                Some dates are more than numbers; they hold beautiful memories.
+            </h2>
+
+            <p data-translate="datesParagraph1">
+                Every relationship has moments that deserve to be remembered.
+            </p>
+
+            <p data-translate="datesParagraph2">
+                Some dates mark the beginning of something beautiful, while others
+                remind us of the experiences that have shaped our journey.
+            </p>
+
+            <p data-translate="datesParagraph3">
+                This calendar is our little collection of important moments,
+                milestones, celebrations, and anniversaries.
+            </p>
+
+
+            <!-- Important Relationship Milestones -->
+            <div class="important-dates">
+
+                <h3 data-translate="firstMetTitle">
+                    The day we first met
+                </h3>
+
+                <div class="image-container">
+                    <img src="./assets/met%20for%20the%20first%20time-CeBzdgM_.jpg"
+                         alt="On the day we first met">
+                </div>
+
+
+                <h3 data-translate="firstDateTitle">
+                    Our first Date
+                </h3>
+
+                <div class="image-container">
+                    <img src="./assets/first%20date-Bq40vwWc.jpeg"
+                         alt="Our first date">
+                </div>
+
+
+                <h3 data-translate="becameCoupleTitle">
+                    The day we became a couple
+                </h3>
+
+                <div class="image-container">
+                    <img src="./assets/image6-BlEA4eYo.PNG"
+                         alt="The day we became a couple">
+                </div>
+
+
+                <!-- Important Dates Table -->
+                <div class="dates-table-wrapper">
+
+                    <h3 style="text-align: center;" data-translate="importantDatesTitle">
+                        Our Important Dates
+                    </h3>
+
+                    <table class="dates-table">
+
+                        <thead>
+                            <tr>
+                                <th data-translate="occasionHeading">Occasion</th>
+                                <th data-translate="dateHeading">Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td data-translate="dateWeMet">The day we met</td>
+                                <td>14-02-2026</td>
+                            </tr>
+
+                            <tr>
+                                <td data-translate="ourFirstDate">Our first date</td>
+                                <td>21-02-2026</td>
+                            </tr>
+
+                            <tr>
+                                <td data-translate="dayWeBecameCouple">
+                                    The day we became a couple
+                                </td>
+                                <td>02-03-2026</td>
+                            </tr>
+
+                            <tr>
+                                <td data-translate="babeBirthday">Babe's birthday</td>
+                                <td>January 30</td>
+                            </tr>
+
+                            <tr>
+                                <td data-translate="myBirthday">My birthday</td>
+                                <td>January 18</td>
+                            </tr>
+
+                            <tr>
+                                <td data-translate="ourAnniversary">Our anniversary</td>
+                                <td data-translate="upcoming">Upcoming</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Special Moment -->
+            <div class="special-date-message">
+
+                <h3 data-translate="specialMomentTitle">
+                    A Moment Worth Celebrating
+                </h3>
+
+                <p data-translate="specialMomentParagraph1">
+                    Every month brings another opportunity to appreciate one another.
+                </p>
+
+                <p data-translate="specialMomentParagraph2">
+                    We don't need extraordinary celebrations to make a day special.
+                    Sometimes, a simple message, a thoughtful gesture, or spending
+                    quality time together is enough.
+                </p>
+
+                <p data-translate="specialMomentParagraph3">
+                    May we never become too busy to appreciate the little moments
+                    that make our journey meaningful.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+<section class="prayer-room-section">
+  <div class="prayer-room-heading">
+    <h1>Our Faith & Prayer Room</h1>
+    <p>
+      A private space for us to share our faith,
+      prayers, reflections, and moments with God.
+    </p>
+  </div>
+
+  <div class="prayer-room-frame">
+    <iframe
+      src="https://elopcional.github.io/prayerroom/"
+      title="Our Little World Prayer Room"
+      loading="lazy"
+      allow="clipboard-read; clipboard-write"
+    ></iframe>
+  </div>
+
+  <p class="prayer-room-fallback">
+    Having trouble viewing the Prayer Room?
+    <a href="https://elopcional.github.io/prayerroom/" target="_blank" rel="noopener">
+      Open it in a new tab
+    </a>
+  </p>
+</section>
+
+   
+
+    <!-- Closing Signature -->
+    <p class="gallery-closing">
+
+        <span data-translate="madeWithLove">
+            Made with love ❤️ — Raul &amp; Sua
+        </span>
+
+    </p>
+
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navigation = document.getElementById("mainNavigation");
+
+    if (!navigation) return;
+
+    const links = navigation.querySelectorAll(".nav-link:not(.disabled)");
+
+    const currentPage = window.location.pathname.split("/").pop();
+
+    links.forEach(link => {
+
+        const linkPage = new URL(link.href).pathname.split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.classList.remove("active");
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+});
+</script>
+
+
+   <!-- some JavaScript-->
+     <script src="first.JS"></script>
+<script src="translations1.js"></script>
+<script src="javascriptLanguage.js"></script>
+
+</body>
+</html>

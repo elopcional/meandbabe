@@ -24,6 +24,11 @@ document.querySelectorAll("#mainNavigation .nav-link").forEach(link => {
 });
 
 
+// Memories & Gallery uses gallery.js for its gallery functionality.
+if (currentPage === "Memories&Galery.html") {
+    // Keep the navigation logic above, but skip the legacy gallery handlers.
+} else {
+
 // Select HTML elements
 const galleryGrid = document.getElementById("galleryGrid");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -281,6 +286,8 @@ imageUpload.addEventListener("change", event => {
 
 // Initial setup
 updateEmptyMessage();
+
+}
 
 
 // Gallery image information

@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Me+Babe | Our Playlist</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- My Custom CSS -->
+    <link rel="stylesheet" href="second.css">
+    <link rel="stylesheet" href="third.css">
+       <link rel="stylesheet" href="./imageSize.css">
+     <link rel="stylesheet" href="try1.css">
+     <link rel="icon" type="image/svg+xml" href="./favicon/favicon.ico">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css" />
+     <!-- 1. Pico CSS for clean, automatic styling -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+  />
+</head>
+
+<body>
+
+    <!-- Navigation Menu -->
+    <ul class="nav nav-tabs" id="mainNavigation">
+
+        <li class="nav-item">
+            <a class="nav-link" href="first.html" data-translate="home">
+                Home – Our Little World
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="OurloveStory.html" data-translate="story">
+                Our Love Story
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="Memories&Galery.html" data-translate="memories">
+                Memories & Gallery
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="Loveletters.html" data-translate="letters">
+                Love Letters
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="Ourdreams&bucketList.html" data-translate="dreams">
+                Our Dreams & Bucket List
+            </a>
+        </li>
+
+
+
+        <li class="nav-item">
+            <a class="nav-link" href="OurSpecialDates.html" data-translate="dates">
+                Our Special Dates
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link active"
+               href="OurPlaylist.html"
+               aria-current="page"
+               data-translate="playlist">
+                Our Playlist
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="QuestionsForTwo.html" data-translate="questions">
+                Questions for Two
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">❤️❤️❤️</a>
+        </li>
+
+    </ul>
+
+
+   <!-- ================================== -->
+    <!-- LANGUAGE SELECTOR -->
+    <!-- ================================== -->
+
+    <div class="language-wrapper">
+
+        <button
+            type="button"
+            class="language-btn"
+            id="languageBtn"
+            aria-expanded="false"
+            aria-controls="languageMenu">
+
+            <span class="language-icon">🌐</span>
+            <span id="currentLanguage">English</span>
+            <span class="dropdown-arrow">⌄</span>
+
+        </button>
+
+        <div class="language-menu" id="languageMenu">
+
+            <button type="button" class="language-option" data-lang="en">
+                🇬🇧 English
+            </button>
+
+            <button type="button" class="language-option" data-lang="ko">
+                🇰🇷 한국어
+            </button>
+
+            <button type="button" class="language-option" data-lang="es">
+                🇪🇸 Español
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Main Content -->
+    <main class="story-content">
+
+        <!-- Main Image -->
+        <div class="image-container">
+            <img src="./pictures/love songs.webp" alt="Our Love Songs">
+        </div>
+
+
+        <!-- Music Page -->
+        <section class="music-page">
+
+            <h1 data-translate="playlistHeadline">
+                Every song has a feeling. Some songs remind us of each other.
+            </h1>
+
+
+            <!-- Introduction -->
+            <div class="music-introduction">
+
+                <p data-translate="playlistParagraph1">
+                    Music has a beautiful way of preserving emotions and bringing
+                    memories back to life.
+                </p>
+
+                <p data-translate="playlistParagraph2">
+                    Some songs remind us of special moments, some express feelings
+                    we cannot easily put into words, and others simply make us think
+                    about each other.
+                </p>
+
+                <p data-translate="playlistParagraph3">
+                    This playlist is a collection of songs that have become part
+                    of our story.
+                </p>
+
+            </div>
+
+
+            <!-- Music Collection -->
+            <h2 data-translate="musicCollection">
+                Our Music Collection
+            </h2>
+
+
+            <!-- Music Cards -->
+            <div class="music-grid">
+
+                <div class="music-card">
+
+                    <h3 data-translate="loveSongsTitle">Our Love Songs</h3>
+
+                    <p data-translate="loveSongsDescription">
+                        Songs that remind us of our affection and connection.
+                    </p>
+
+                </div>
+
+
+                <div class="music-card">
+
+                    <h3 data-translate="songsForYouTitle">
+                        Songs That Remind Me of You
+                    </h3>
+
+                    <p data-translate="songsForYouDescription">
+                        Music that makes me think about you, even when we are apart.
+                    </p>
+
+                </div>
+
+
+                <div class="music-card">
+
+                    <h3 data-translate="favoriteSongsTitle">
+                        Our Favorite Songs
+                    </h3>
+
+                    <p data-translate="favoriteSongsDescription">
+                        The songs we both enjoy listening to.
+                    </p>
+
+                </div>
+
+
+                <div class="music-card">
+
+                    <h3 data-translate="specialSongsTitle">
+                        Songs for Special Moments
+                    </h3>
+
+                    <p data-translate="specialSongsDescription">
+                        Music connected to birthdays, anniversaries, trips,
+                        and other memorable occasions.
+                    </p>
+
+                </div>
+
+
+                <div class="music-card">
+
+                    <h3 data-translate="christianPlaylistTitle">
+                        Our Christian Playlist
+                    </h3>
+
+                    <p data-translate="christianPlaylistDescription">
+                        Songs that encourage our faith and remind us of God's goodness.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Closing Message -->
+            <div class="music-closing">
+
+                <p data-translate="playlistClosing">
+                    Whenever we listen to these songs, may they remind us of the
+                    beautiful moments we have shared.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="music-footer">
+
+        <p>Made with love ❤️</p>
+
+        <span>Raul &amp; Sua</span>
+
+    </footer>
+
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navigation = document.getElementById("mainNavigation");
+
+    if (!navigation) return;
+
+    const links = navigation.querySelectorAll(".nav-link:not(.disabled)");
+
+    const currentPage = window.location.pathname.split("/").pop();
+
+    links.forEach(link => {
+
+        const linkPage = new URL(link.href).pathname.split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.classList.remove("active");
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+});
+</script>  
+
+<script src="translations1.js"></script>
+<script src="javascriptLanguage.js"></script>
+</body>
+</html>
