@@ -16,10 +16,13 @@
 
     <link rel="icon" type="image/svg+xml" href="./assets/favicon-xOv1WjQY.ico">
   <script type="module" crossorigin src="./assets/scroll-reveal-CGJK9w_-.js"></script>
-  <script type="module" crossorigin src="./assets/thecount-CbeRkyOY.js"></script>
+  <script type="module" crossorigin src="./assets/thecount-vGFJfBB0.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/scroll-reveal-D7DVnhKt.css">
+  <link rel="stylesheet" crossorigin href="./assets/thecount-Bj5vO5AA.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Bi2F_8cy.css">
   <link rel="stylesheet" crossorigin href="./assets/try-Ci1JvEur.css">
   <link rel="stylesheet" crossorigin href="./assets/third-BiDGEGzE.css">
+  <link rel="stylesheet" crossorigin href="./assets/music-player-BSlcQpaB.css">
 </head>
 
 <body style="
@@ -29,7 +32,12 @@
     background-repeat: no-repeat;
     background-attachment: fixed;
     min-height: 100vh;
-">
+" class="homepage-ambient-active">
+    <div id="homepage-photo-slideshow" class="homepage-slideshow" aria-hidden="true">
+        <div class="homepage-slide"></div>
+        <div class="homepage-slide"></div>
+    </div>
+    <canvas id="homepage-fireworks-canvas" class="homepage-fireworks" aria-hidden="true"></canvas>
 
 <!-- MAIN PAGE HEADING -->
 <header class="main-page-heading">
@@ -41,61 +49,95 @@
 <!-- MAIN NAVIGATION -->
 <ul class="nav nav-tabs" id="mainNavigation">
 
-  <li class="nav-item">
+  <li class="nav-item puzzle-tile">
     <a class="nav-link active" href="first.html" aria-current="page">
       Home
     </a>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item puzzle-tile">
     <a class="nav-link" href="OurloveStory.html" data-translate="story">
       Our Love Story
     </a>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item puzzle-tile">
     <a class="nav-link" href="Memories&Galery.html" data-translate="memories">
       Memories & Gallery
     </a>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item puzzle-tile">
     <a class="nav-link" href="Loveletters.html" data-translate="letters">
       Love Letters
     </a>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item puzzle-tile">
     <a class="nav-link" href="Ourdreams&bucketList.html" data-translate="dreams">
       Our Dreams & Bucket List
     </a>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item puzzle-tile">
     <a class="nav-link" href="OurSpecialDates.html" data-translate="dates">
       Our Special Dates
     </a>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item puzzle-tile">
     <a class="nav-link" href="OurPlaylist.html" data-translate="playlist">
       Our Playlist
     </a>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item puzzle-tile">
     <a class="nav-link" href="QuestionsForTwo.html" data-translate="questions">
       Questions for Two
     </a>
   </li>
 
-  <li class="nav-item">
+  <li class="nav-item puzzle-tile">
     <a class="nav-link disabled" aria-disabled="true">
       ❤️❤️❤️
     </a>
   </li>
 
 </ul>
+
+<!-- Our Little World — homepage music player -->
+<div id="our-world-music-player" class="music-player">
+    <audio id="our-world-audio" src="./assets/firstSong-GfECQmVx.m4a" loop preload="metadata"></audio>
+
+    <button
+        id="music-toggle"
+        class="music-toggle"
+        type="button"
+        aria-label="Play background music"
+        aria-pressed="false"
+        title="Play music">
+        <span class="music-icon" aria-hidden="true">♫</span>
+    </button>
+
+    <div class="music-player-details">
+        <span class="music-player-title">Our Little Melody</span>
+        <label class="music-volume-label" for="music-volume">Volume</label>
+        <input
+            id="music-volume"
+            class="music-volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.35"
+            aria-label="Music volume">
+    </div>
+</div>
+
+<script src="music-player.js"></script>
+
+    <script src="./homepage-slideshow.js" defer></script>
+    <script src="./homepage-fireworks.js" defer></script>
 </body>
 
 <!-- ================================== -->
@@ -189,7 +231,6 @@
     </p>
 
 </section>
-
 
 
     <div class="container mt-5">
@@ -340,7 +381,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div id="welcomePopup" class="welcome-overlay">
 
-    <div class="welcome-card">
+    <div class="welcome-card puzzle-tile">
 
         <button type="button" id="closeWelcome"
                 class="welcome-close" aria-label="Close welcome message">
