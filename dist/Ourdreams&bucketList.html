@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="style.css">
      <link rel="icon" type="image/svg+xml" href="./assets/favicon-xOv1WjQY.ico">
      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+<style id="dreams-image-highlight-style">.story-content .image-container{background:linear-gradient(135deg,#ffe099f0,#ff91b2d9,#fff8e4f0);border-radius:24px;max-width:680px;margin:1.5rem auto 1.75rem;padding:.75rem;position:relative;box-shadow:0 18px 42px #00000059,0 0 28px #ffcc8a73;animation:none!important}.story-content .image-container img{object-fit:cover;border:2px solid #fffcf4eb;border-radius:18px;width:100%;height:auto;max-height:460px;transition:transform .25s;display:block;animation:none!important}.story-content .image-container img:hover{transform:scale(1.012)}.dreams-image-badge{color:#fff3c4;letter-spacing:.04em;background:#180e1ecc;border:1px solid #ffe0a3ad;border-radius:999px;align-items:center;gap:.4rem;margin-top:.7rem;padding:.3rem .9rem;font-size:.86rem;font-weight:700;display:inline-flex}</style>
   <script type="module" crossorigin src="./assets/scroll-reveal-CGJK9w_-.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/scroll-reveal-D7DVnhKt.css">
   <link rel="stylesheet" crossorigin href="./assets/imageSize-Blu9hUwK.css">
@@ -129,7 +130,9 @@
 
         <!-- Image -->
         <div class="image-container">
-            <img src="./assets/our%20dreams-BITnAS2z.png" alt="Our Dreams & Bucket List">
+            <img loading="eager" decoding="async" src="./assets/our%20dreams-BITnAS2z.png" alt="Our Dreams & Bucket List">
+            <span class="dreams-image-badge" data-translate="dreamsPhotoBadge">✨ Our Horizon · Raul &amp; Sua</span>
+        
         </div>
 
 
@@ -249,49 +252,5 @@
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-</body>
-</html>
-
-    
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const navigation = document.getElementById("mainNavigation");
-
-    if (!navigation) return;
-
-    const links = navigation.querySelectorAll(".nav-link:not(.disabled)");
-
-    const currentPage = window.location.pathname.split("/").pop();
-
-    links.forEach(link => {
-
-        const linkPage = new URL(link.href).pathname.split("/").pop();
-
-        if (linkPage === currentPage) {
-            link.classList.add("active");
-            link.setAttribute("aria-current", "page");
-        } else {
-            link.classList.remove("active");
-            link.removeAttribute("aria-current");
-        }
-
-    });
-
-});
-</script>
-
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-
-   <!-- some JavaScript-->
-     <script src="first.JS"></script>
-<script src="translations1.js"></script>
-<script src="javascriptLanguage.js"></script>
 </body>
 </html>

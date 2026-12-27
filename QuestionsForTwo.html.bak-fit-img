@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Me+Babe | Questions for Two</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- My Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="second.css">
+    <link rel="stylesheet" href="try1.css">
+      <link rel="stylesheet" href="./imageSize.css">
+     <link rel="icon" type="image/svg+xml" href="./favicon/favicon.ico">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css" />
+     <!-- 1. Pico CSS for clean, automatic styling -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+  />
+    <link rel="stylesheet" href="scroll-reveal.css">
+    <script type="module" src="scroll-reveal.js"></script>
+    <link rel="stylesheet" href="./multicolor-bg.css">
+<style id="questions-image-highlight-style">/* questions-image-highlight-start */
+  /* Highlighted hero photo for Questions for Two */
+  .story-content .image-container {
+    position: relative;
+    max-width: 680px;
+    margin: 1.5rem auto 1.75rem;
+    padding: 0.75rem;
+    border-radius: 24px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 224, 153, 0.94),
+      rgba(255, 145, 178, 0.85),
+      rgba(255, 248, 228, 0.94)
+    );
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.35),
+      0 0 28px rgba(255, 204, 138, 0.45);
+    animation: none !important;
+  }
+  .story-content .image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 252, 244, 0.92);
+    animation: none !important;
+    transition: transform 0.25s ease;
+  }
+  .story-content .image-container img:hover {
+    transform: scale(1.012);
+  }
+  .questions-image-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(24, 14, 30, 0.80);
+    color: #fff3c4;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(255, 224, 163, 0.68);
+  }
+/* questions-image-highlight-end */</style>
+</head>
+
+<body class="multicolor-story-bg">
+
+    <!-- Navigation Menu -->
+    <ul class="nav nav-tabs" id="mainNavigation">
+
+        <li class="nav-item">
+            <a class="nav-link" href="first.html" data-translate="home">
+                Home – Our Little World
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="OurloveStory.html" data-translate="story">
+                Our Love Story
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="Memories&Galery.html" data-translate="memories">
+                Memories & Gallery
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="Loveletters.html" data-translate="letters">
+                Love Letters
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="Ourdreams&bucketList.html" data-translate="dreams">
+                Our Dreams & Bucket List
+            </a>
+        </li>
+
+    
+        <li class="nav-item">
+            <a class="nav-link" href="OurSpecialDates.html" data-translate="dates">
+                Our Special Dates
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="OurPlaylist.html" data-translate="playlist">
+                Our Playlist
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link active"
+               href="QuestionsForTwo.html"
+               aria-current="page"
+               data-translate="questions">
+                Questions for Two
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">❤️❤️❤️</a>
+        </li>
+
+    </ul>
+
+
+     <!-- ================================== -->
+    <!-- LANGUAGE SELECTOR -->
+    <!-- ================================== -->
+
+    <div class="language-wrapper">
+
+        <button
+            type="button"
+            class="language-btn"
+            id="languageBtn"
+            aria-expanded="false"
+            aria-controls="languageMenu">
+
+            <span class="language-icon">🌐</span>
+            <span id="currentLanguage">English</span>
+            <span class="dropdown-arrow">⌄</span>
+
+        </button>
+
+        <div class="language-menu" id="languageMenu">
+
+            <button type="button" class="language-option" data-lang="en">
+                🇬🇧 English
+            </button>
+
+            <button type="button" class="language-option" data-lang="ko">
+                🇰🇷 한국어
+            </button>
+
+            <button type="button" class="language-option" data-lang="es">
+                🇪🇸 Español
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <main class="story-content">
+
+        <!-- Main Image -->
+        <div class="image-container">
+            <img src="./pictures/highlight.jpeg" alt="Raul and Sua — Questions for Two" loading="eager" decoding="async">
+            <span class="questions-image-badge" data-translate="questionsPhotoBadge">💕 Us · Raul &amp; Sua</span>
+        
+        </div>
+
+
+        <!-- Conversation Section -->
+        <section class="conversation-section">
+
+            <h1 data-translate="conversationHeadline">
+                Two hearts, two perspectives, endless conversations.
+            </h1>
+
+
+            <!-- Introduction -->
+            <div class="conversation-intro">
+
+                <p data-translate="conversationParagraph1">
+                    A strong relationship is built not only through the moments
+                    we share but also through the conversations we have.
+                </p>
+
+                <p data-translate="conversationParagraph2">
+                    There is always something new to discover about each other,
+                    even after spending a long time together.
+                </p>
+
+                <p data-translate="conversationParagraph3">
+                    This space is designed to help us understand each other's
+                    thoughts, emotions, expectations, dreams, and perspectives.
+                </p>
+
+            </div>
+
+
+            <!-- Category 1 -->
+           
+<div class="question-category">
+
+    <h2 data-translate="gettingToKnowTitle">
+        Getting to Know Each Other Better
+    </h2>
+
+    <div class="question-card">
+        <p data-translate="question01">01. What makes you feel most loved?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question02">02. What is your happiest childhood memory?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question03">03. What is something that always makes you smile?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question04">04. What is one thing you wish more people understood about you?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question05">05. What makes you feel emotionally safe?</p>
+    </div>
+
+</div>
+
+
+<!-- Category 2 -->
+<div class="question-category">
+
+    <h2 data-translate="understandingRelationshipTitle">
+        Understanding Our Relationship
+    </h2>
+
+    <div class="question-card">
+        <p data-translate="question06">06. What do you appreciate most about our relationship?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question07">07. When do you feel closest to me?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question08">08. What can I do to make you feel more appreciated?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question09">09. What is one thing we should improve in our communication?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question10">10. How can we handle disagreements more maturely?</p>
+    </div>
+
+</div>
+
+
+<!-- Category 3 -->
+<div class="question-category">
+
+    <h2 data-translate="dreamsFutureTitle">
+        Dreams and the Future
+    </h2>
+
+    <div class="question-card">
+        <p data-translate="question11">11. What kind of life would you love to build?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question12">12. Which country would you love to visit with me?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question13">13. What does your ideal home look like?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question14">14. What are your biggest personal ambitions?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question15">15. What traditions would you like us to create?</p>
+    </div>
+
+</div>
+
+
+<!-- Category 4 -->
+<div class="question-category">
+
+    <h2 data-translate="faithGrowthTitle">
+        Faith and Personal Growth
+    </h2>
+
+    <div class="question-card">
+        <p data-translate="question16">16. What does having God at the center of a relationship mean to you?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question17">17. What Bible passage has influenced your life the most?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question18">18. How can we encourage each other spiritually?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question19">19. What does a God-honoring relationship look like to you?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question20">20. What kind of people do we want to become?</p>
+    </div>
+
+</div>
+
+
+<!-- Category 5 -->
+<div class="question-category">
+
+    <h2 data-translate="funQuestionsTitle">
+        A Little Fun
+    </h2>
+
+    <div class="question-card">
+        <p data-translate="question21">21. Who is more likely to fall asleep during a movie?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question22">22. Who takes longer to get ready?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question23">23. If we could travel anywhere tomorrow, where would we go?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question24">24. What would our perfect weekend look like?</p>
+    </div>
+
+    <div class="question-card">
+        <p data-translate="question25">25. What is one funny thing you will never forget about us?</p>
+    </div>
+
+</div>
+
+
+<!-- Closing Message -->
+<div class="conversation-closing">
+
+    <h2 data-translate="conversationClosingTitle">
+        Let's Keep Discovering Each Other
+    </h2>
+
+    <p data-translate="conversationClosingParagraph">
+        Let's never stop asking, listening, learning, and
+        discovering new things about each other.
+    </p>
+
+</div>
+
+</section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+    </footer>
+
+
+    <!-- Closing Signature -->
+    <p class="gallery-closing">
+
+        <span data-translate="madeWithLove">
+            Made with love ❤️ — Raul &amp; Sua
+        </span>
+
+    </p>
+
+
+
+ 
+
+
+    
+
+<script>
+document.querySelectorAll(".question-card").forEach(card => {
+
+    card.style.cursor = "pointer";
+
+    card.addEventListener("click", () => {
+        card.classList.toggle("selected");
+    });
+
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navigation = document.getElementById("mainNavigation");
+
+    if (!navigation) return;
+
+    const links = navigation.querySelectorAll(".nav-link:not(.disabled)");
+
+    const currentPage = window.location.pathname.split("/").pop();
+
+    links.forEach(link => {
+
+        const linkPage = new URL(link.href).pathname.split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.classList.remove("active");
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+});
+</script>
+
+   <!-- some JavaScript-->
+<script src="first.JS"></script>
+<script src="translations1.js"></script>
+<script src="javascriptLanguage.js"></script>
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
