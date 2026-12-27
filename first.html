@@ -170,6 +170,53 @@
     font-weight: 600;
   }
 /* polaroid-strip-end */</style>
+<style id="open-when-style">/* open-when-start */
+  .open-when-section {
+    max-width: 860px;
+    margin: 1.5rem auto 1.25rem;
+    padding: 0 1rem;
+  }
+  .open-when-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.9rem;
+  }
+  .open-when-card {
+    background: rgba(24, 16, 34, 0.62);
+    border: 1px solid rgba(255, 224, 178, 0.35);
+    border-radius: 16px;
+    padding: 0.95rem 1.1rem;
+    color: #fff8ee;
+    text-align: left;
+    backdrop-filter: blur(8px);
+  }
+  .open-when-toggle {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: #ffd79a;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .open-when-body {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(255, 248, 238, 0.92);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+/* open-when-end */</style>
 </head>
 
 <body style="
@@ -435,6 +482,36 @@
         </a>
     </div>
 </section>
+
+<section id="open-when-capsules" class="open-when-section" aria-label="Open when notes">
+    <div class="open-when-grid">
+        <div class="open-when-card">
+            <button type="button" class="open-when-toggle" aria-expanded="false" data-target="cap-prince">
+                <span>Open on Jan 18</span><span>+</span>
+            </button>
+            <div id="cap-prince" class="open-when-body" hidden>
+                For babe_prince: thank you for building this corner of the world with patience and care.
+            </div>
+        </div>
+        <div class="open-when-card">
+            <button type="button" class="open-when-toggle" aria-expanded="false" data-target="cap-princess">
+                <span>Open on Jan 30</span><span>+</span>
+            </button>
+            <div id="cap-princess" class="open-when-body" hidden>
+                For babe_princess: every day with you feels softer, brighter, and worth celebrating.
+            </div>
+        </div>
+        <div class="open-when-card">
+            <button type="button" class="open-when-toggle" aria-expanded="false" data-target="cap-miss">
+                <span>Open When You Miss Me</span><span>+</span>
+            </button>
+            <div id="cap-miss" class="open-when-body" hidden>
+                Take a breath, press play on Our Little Melody, and remember March 2 is always counting forward.
+            </div>
+        </div>
+    </div>
+</section>
+
 
 
   <!-- Footer -->
@@ -801,6 +878,21 @@ document.addEventListener("DOMContentLoaded", function () {
   };
   render();
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
+<script id="open-when-script">
+(() => {
+  document.querySelectorAll(".open-when-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.dataset.target || "");
+      if (!panel) return;
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      panel.hidden = expanded;
+      const sign = btn.lastElementChild;
+      if (sign) sign.textContent = expanded ? "+" : "−";
+    });
+  });
 })();
 </script>
 </body>
