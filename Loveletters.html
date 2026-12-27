@@ -21,6 +21,54 @@
     <link rel="stylesheet" href="scroll-reveal.css">
     <script type="module" src="scroll-reveal.js"></script>
     <link rel="stylesheet" href="./multicolor-bg.css">
+<style id="letters-image-highlight-style">/* letters-image-highlight-start */
+  /* Highlighted hero photo for Love Letters */
+  .story-content .image-container {
+    position: relative;
+    max-width: 680px;
+    margin: 1.5rem auto 1.75rem;
+    padding: 0.75rem;
+    border-radius: 24px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 226, 176, 0.94),
+      rgba(255, 145, 178, 0.85),
+      rgba(255, 248, 228, 0.94)
+    );
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.35),
+      0 0 28px rgba(255, 204, 138, 0.45);
+    animation: none !important;
+  }
+  .story-content .image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 252, 244, 0.92);
+    animation: none !important;
+    transition: transform 0.25s ease;
+  }
+  .story-content .image-container img:hover {
+    transform: scale(1.012);
+  }
+  .letters-image-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(24, 14, 30, 0.80);
+    color: #fff3c4;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(255, 224, 163, 0.68);
+  }
+/* letters-image-highlight-end */</style>
 </head>
 
 <body class="multicolor-story-bg">
@@ -137,7 +185,9 @@
         <!-- Image -->
         <div class="image-container">
 
-            <img src="./pictures/letters.png" alt="Writing to my Babe">
+            <img loading="eager" decoding="async" src="./pictures/letters.png" alt="Writing to my Babe">
+            <span class="letters-image-badge" data-translate="lettersPhotoBadge">💌 Written for babe_princess · Raul &amp; Sua</span>
+        
 
         </div>
 
@@ -274,14 +324,7 @@
 
     
 
-</body>
-</html>
-
-
-
-    
-
- <script>
+<script>
 document.addEventListener("DOMContentLoaded", function () {
 
     const navigation = document.getElementById("mainNavigation");
