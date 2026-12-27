@@ -57,6 +57,27 @@
     box-shadow: 0 0 18px rgba(255, 77, 141, 0.45);
   }
 /* homepage-journey-css-end */</style>
+<style id="still-counter-lock">/* still-counter-start */
+  .love-counter-section,
+  .love-counter-section *,
+  #love-anniversary-message,
+  .anniversary-message,
+  .love-counter-container,
+  .time-box,
+  #years,
+  #months,
+  #days,
+  #hours,
+  #minutes,
+  #seconds {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+  }
+/* still-counter-end */</style>
 </head>
 
 <body style="
@@ -526,6 +547,28 @@ document.addEventListener("DOMContentLoaded", function () {
   tick();
   window.setInterval(tick, 1000);
   new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
+<script id="still-counter-guard">
+(() => {
+  const lockStill = () => {
+    const targets = document.querySelectorAll(
+      ".love-counter-section, #love-anniversary-message, .anniversary-message, .time-box, #days"
+    );
+    targets.forEach((el) => {
+      el.classList.remove("reveal", "is-hidden", "fade-out", "blink", "pulse");
+      el.style.animation = "none";
+      el.style.transition = "none";
+      el.style.opacity = "1";
+      el.style.transform = "none";
+    });
+  };
+  lockStill();
+  document.addEventListener("DOMContentLoaded", lockStill);
+  window.addEventListener("load", () => {
+    lockStill();
+    setTimeout(lockStill, 300);
+  });
 })();
 </script>
 </body>
