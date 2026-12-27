@@ -10,8 +10,6 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- My Custom CSS -->
-    <link rel="stylesheet" href="style.css">
-
 <link rel="stylesheet" href="try1.css">
 <link rel="stylesheet" href="try.css">
     <link rel="stylesheet" href="second.css">
@@ -24,23 +22,298 @@
     <script type="module" src="scroll-reveal.js"></script>
     <link rel="stylesheet" href="./homepage-slideshow.css">
     <link rel="stylesheet" href="./homepage-ambient-bg.css">
-    <link rel="stylesheet" href="./puzzle-dates.css">
+<style id="homepage-journey-enhancements">/* homepage-journey-css-start */
+  .birthday-reminders-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 0.9rem;
+  }
+  .birthday-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+  }
+  .birthday-chip--mine {
+    background: rgba(14, 116, 144, 0.42);
+    color: #e0f2fe;
+    border: 1px solid rgba(125, 211, 252, 0.65);
+  }
+  .birthday-chip--babe {
+    background: rgba(154, 52, 18, 0.42);
+    color: #ffedd5;
+    border: 1px solid rgba(253, 186, 116, 0.65);
+  }
+  .birthday-chip.is-birthday-today {
+    background: linear-gradient(110deg, rgba(255, 77, 141, 0.65), rgba(255, 215, 102, 0.65));
+    color: #fff;
+    border-color: rgba(255, 245, 200, 0.95);
+    box-shadow: 0 0 18px rgba(255, 77, 141, 0.45);
+  }
+/* homepage-journey-css-end */</style>
+<style id="still-counter-lock">/* still-counter-start */
+  .love-counter-section,
+  .love-counter-section *,
+  #love-anniversary-message,
+  .anniversary-message,
+  .love-counter-container,
+  .time-box,
+  #years,
+  #months,
+  #days,
+  #hours,
+  #minutes,
+  #seconds {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+  }
+/* still-counter-end */</style>
+<style id="romantic-touches-style">/* romantic-touches-start */
+  .love-note-card {
+    max-width: 640px;
+    margin: 1.25rem auto 0;
+    padding: 1rem 1.35rem;
+    border-radius: 18px;
+    background: rgba(20, 14, 28, 0.56);
+    border: 1px solid rgba(255, 222, 173, 0.35);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(8px);
+    color: #fff8ee;
+  }
+  .love-note-label {
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffd79a;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+  }
+  .love-note-text {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+  .anniversary-progress-wrap {
+    max-width: 560px;
+    margin: 1rem auto 0;
+  }
+  .anniversary-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+  .anniversary-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff75a0, #ffd166);
+  }
+  .anniversary-progress-caption {
+    margin-top: 0.4rem;
+    font-size: 0.84rem;
+    color: rgba(255, 248, 238, 0.88);
+  }
+/* romantic-touches-end */</style>
+<style id="polaroid-strip-style">/* polaroid-strip-start */
+  .pinned-memories-section {
+    max-width: 860px;
+    margin: 2.25rem auto 1rem;
+    padding: 0 1rem;
+  }
+  .pinned-memories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.1rem;
+  }
+  .polaroid-card {
+    display: block;
+    text-decoration: none;
+    background: #fffaf2;
+    color: #241926;
+    padding: 0.65rem 0.65rem 1rem;
+    border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease;
+  }
+  .polaroid-card:hover {
+    transform: translateY(-4px);
+  }
+  .polaroid-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+  .polaroid-caption {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .next-moment-line {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    color: #ffe9b8;
+    font-weight: 600;
+  }
+/* polaroid-strip-end */</style>
+<style id="open-when-style">/* open-when-start */
+  .open-when-section {
+    max-width: 860px;
+    margin: 1.5rem auto 1.25rem;
+    padding: 0 1rem;
+  }
+  .open-when-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.9rem;
+  }
+  .open-when-card {
+    background: rgba(24, 16, 34, 0.62);
+    border: 1px solid rgba(255, 224, 178, 0.35);
+    border-radius: 16px;
+    padding: 0.95rem 1.1rem;
+    color: #fff8ee;
+    text-align: left;
+    backdrop-filter: blur(8px);
+  }
+  .open-when-toggle {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: #ffd79a;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .open-when-body {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(255, 248, 238, 0.92);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+/* open-when-end */</style>
+<style id="brilliant-dates-home-style">/* brilliant-dates-home-start */
+  /* Brilliant, high-contrast, non-blinking counting dates */
+  .love-counter-container {
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .love-counter-container .time-box {
+    background: rgba(16, 10, 26, 0.80) !important;
+    border: 1.5px solid rgba(255, 224, 150, 0.85) !important;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.38),
+      0 0 18px rgba(255, 209, 102, 0.24),
+      inset 0 0 12px rgba(255, 232, 170, 0.10) !important;
+    border-radius: 16px !important;
+    padding: 0.85rem 1.05rem !important;
+    min-width: 92px;
+    backdrop-filter: blur(8px);
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .love-counter-container .time-box span,
+  #years, #months, #days, #hours, #minutes, #seconds {
+    color: #fff6c2 !important;
+    font-weight: 800 !important;
+    font-size: clamp(1.9rem, 3.6vw, 2.55rem) !important;
+    line-height: 1.05 !important;
+    text-shadow:
+      0 0 10px rgba(255, 214, 102, 0.72),
+      0 2px 6px rgba(0, 0, 0, 0.75) !important;
+    font-variant-numeric: tabular-nums;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+  }
+  .love-counter-container .time-box small {
+    color: #ffe9b8 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.76rem !important;
+    margin-top: 0.3rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  }
+  .birthday-chip {
+    font-weight: 700 !important;
+    font-size: 0.94rem !important;
+    padding: 0.45rem 1rem !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  }
+  .birthday-chip--mine {
+    background: rgba(8, 86, 118, 0.86) !important;
+    color: #f0f9ff !important;
+    border: 1.5px solid rgba(125, 211, 252, 0.95) !important;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35), 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+  }
+  .birthday-chip--babe {
+    background: rgba(146, 46, 16, 0.86) !important;
+    color: #fff7ed !important;
+    border: 1.5px solid rgba(253, 186, 116, 0.95) !important;
+    box-shadow: 0 0 14px rgba(251, 146, 60, 0.35), 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+  }
+  #next-special-moment {
+    color: #fff3b0 !important;
+    font-weight: 800 !important;
+    font-size: 0.98rem !important;
+    text-shadow: 0 0 10px rgba(255, 209, 102, 0.5), 0 2px 5px rgba(0, 0, 0, 0.75);
+  }
+/* brilliant-dates-home-end */</style>
+<style id="single-bg-perf-style"></style>
+<style id="single-bg-perf-style">/* single-bg-perf-start */
+  /* Smooth scrolling: single static k2.jpg homepage background */
+  #homepage-photo-slideshow,
+  .homepage-slideshow,
+  #homepage-fireworks-canvas,
+  .homepage-fireworks {
+    display: none !important;
+  }
+  body {
+    background-attachment: scroll !important;
+  }
+  .love-counter-container .time-box,
+  .love-note-card,
+  .open-when-card,
+  .birthday-chip {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+/* single-bg-perf-end */</style>
 </head>
 
-<body style="
-    background-image: url('./pictures/first page.JPEG');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    min-height: 100vh;
-" class="homepage-ambient-active">
-    <div id="homepage-photo-slideshow" class="homepage-slideshow" aria-hidden="true">
-        <div class="homepage-slide"></div>
-        <div class="homepage-slide"></div>
+<body style="background-color: #140d1d; background-image: linear-gradient(rgba(16, 10, 26, 0.38), rgba(16, 10, 26, 0.56)), url('./pictures/first\ page.JPEG'); background-size: cover; background-position: center 22%; background-repeat: no-repeat; background-attachment: scroll; min-height: 100vh;" class="">
+<div class="homepage-slide"></div>
     </div>
-    <canvas id="homepage-fireworks-canvas" class="homepage-fireworks" aria-hidden="true"></canvas>
-
 <!-- MAIN PAGE HEADING -->
 <header class="main-page-heading">
     <h1 data-translate="home">
@@ -51,55 +324,55 @@
 <!-- MAIN NAVIGATION -->
 <ul class="nav nav-tabs" id="mainNavigation">
 
-  <li class="nav-item puzzle-tile">
+  <li class="nav-item">
     <a class="nav-link active" href="first.html" aria-current="page">
       Home
     </a>
   </li>
 
-  <li class="nav-item puzzle-tile">
+  <li class="nav-item">
     <a class="nav-link" href="OurloveStory.html" data-translate="story">
       Our Love Story
     </a>
   </li>
 
-  <li class="nav-item puzzle-tile">
+  <li class="nav-item">
     <a class="nav-link" href="Memories&Galery.html" data-translate="memories">
       Memories & Gallery
     </a>
   </li>
 
-  <li class="nav-item puzzle-tile">
+  <li class="nav-item">
     <a class="nav-link" href="Loveletters.html" data-translate="letters">
       Love Letters
     </a>
   </li>
 
-  <li class="nav-item puzzle-tile">
+  <li class="nav-item">
     <a class="nav-link" href="Ourdreams&bucketList.html" data-translate="dreams">
       Our Dreams & Bucket List
     </a>
   </li>
 
-  <li class="nav-item puzzle-tile">
+  <li class="nav-item">
     <a class="nav-link" href="OurSpecialDates.html" data-translate="dates">
       Our Special Dates
     </a>
   </li>
 
-  <li class="nav-item puzzle-tile">
+  <li class="nav-item">
     <a class="nav-link" href="OurPlaylist.html" data-translate="playlist">
       Our Playlist
     </a>
   </li>
 
-  <li class="nav-item puzzle-tile">
+  <li class="nav-item">
     <a class="nav-link" href="QuestionsForTwo.html" data-translate="questions">
       Questions for Two
     </a>
   </li>
 
-  <li class="nav-item puzzle-tile">
+  <li class="nav-item">
     <a class="nav-link disabled" aria-disabled="true">
       ❤️❤️❤️
     </a>
@@ -137,11 +410,6 @@
 </div>
 
 <script src="music-player.js"></script>
-
-    <script src="./homepage-slideshow.js" defer></script>
-    <script src="./homepage-fireworks.js" defer></script>
-</body>
-
 <!-- ================================== -->
     <!-- LANGUAGE SELECTOR -->
     <!-- ================================== -->
@@ -202,6 +470,8 @@
 
     <div class="love-counter-container">
 
+        <div class="time-box"><span id="years">0</span><small data-translate="years">Years</small></div>
+        <div class="time-box"><span id="months">0</span><small data-translate="months">Months</small></div>
         <div class="time-box">
             <span id="days">0</span>
             <small>Days</small>
@@ -227,6 +497,21 @@
     <p id="love-anniversary-message" class="anniversary-message">
         Our beautiful journey continues... 💕
     </p>
+    <div id="birthday-reminders" class="birthday-reminders-strip" aria-live="polite">
+        <span id="my-birthday-reminder" class="birthday-chip birthday-chip--mine">babe_prince's birthday (Jan 18): ...</span>
+        <span id="babe-birthday-reminder" class="birthday-chip birthday-chip--babe">babe_princess' birthday (Jan 30): ...</span>
+    </div>
+    <p id="next-special-moment" class="next-moment-line" aria-live="polite"></p>
+    <div class="anniversary-progress-wrap" aria-label="Progress to next anniversary">
+        <div class="anniversary-progress-track">
+            <div id="anniversary-progress-fill" class="anniversary-progress-fill"></div>
+        </div>
+        <div id="anniversary-progress-caption" class="anniversary-progress-caption"></div>
+    </div>
+    <aside class="love-note-card" aria-label="Daily love note">
+        <div class="love-note-label" data-translate="dailyNoteLabel">Tonight's Note · Raul &amp; Sua</div>
+        <p id="daily-love-note" class="love-note-text"></p>
+    </aside>
 
     <p class="love-counter-footer">
         Raul & Sua — Two different stories, one beautiful journey.
@@ -258,6 +543,54 @@
     </div>
 
 </div>
+
+<section id="pinned-memories" class="pinned-memories-section" aria-label="Pinned memories">
+    <div class="pinned-memories-grid">
+        <a class="polaroid-card" href="OurloveStory.html">
+            <img src="./pictures/met for the first time.jpg" alt="First time meeting">
+            <div class="polaroid-caption">First Met · Feb 14</div>
+        </a>
+        <a class="polaroid-card" href="Memories&Galery.html">
+            <img src="./pictures/first date.jpeg" alt="Our first date">
+            <div class="polaroid-caption">First Date · Keepsake</div>
+        </a>
+        <a class="polaroid-card" href="OurSpecialDates.html">
+            <img src="./pictures/image6.PNG" alt="Day 0 anniversary memory">
+            <div class="polaroid-caption">Day 0 · Mar 2, 2026</div>
+        </a>
+    </div>
+</section>
+
+<section id="open-when-capsules" class="open-when-section" aria-label="Open when notes">
+    <div class="open-when-grid">
+        <div class="open-when-card">
+            <button type="button" class="open-when-toggle" aria-expanded="false" data-target="cap-prince">
+                <span>Open on Jan 18</span><span>+</span>
+            </button>
+            <div id="cap-prince" class="open-when-body" hidden>
+                For babe_prince: thank you for building this corner of the world with patience and care.
+            </div>
+        </div>
+        <div class="open-when-card">
+            <button type="button" class="open-when-toggle" aria-expanded="false" data-target="cap-princess">
+                <span>Open on Jan 30</span><span>+</span>
+            </button>
+            <div id="cap-princess" class="open-when-body" hidden>
+                For babe_princess: every day with you feels softer, brighter, and worth celebrating.
+            </div>
+        </div>
+        <div class="open-when-card">
+            <button type="button" class="open-when-toggle" aria-expanded="false" data-target="cap-miss">
+                <span>Open When You Miss Me</span><span>+</span>
+            </button>
+            <div id="cap-miss" class="open-when-body" hidden>
+                Take a breath, press play on Our Little Melody, and remember March 2 is always counting forward.
+            </div>
+        </div>
+    </div>
+</section>
+
+
 
   <!-- Footer -->
     <p class="gallery-closing">
@@ -383,7 +716,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div id="welcomePopup" class="welcome-overlay">
 
-    <div class="welcome-card puzzle-tile">
+    <div class="welcome-card">
 
         <button type="button" id="closeWelcome"
                 class="welcome-close" aria-label="Close welcome message">
@@ -421,5 +754,224 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="javascriptLanguage.js"></script>
 <script type="module" src="welcomePopup.js"></script>
 <script type="module" src="thecount.js"></script>
+<script id="homepage-journey-updater">
+(() => {
+  const TIME_ZONE = "Asia/Seoul";
+  const START = { year: 2026, month: 3, day: 2 };
+  const ANNIVERSARY = { month: 3, day: 2 };
+  const BIRTHDAYS = [
+    {
+      id: "my-birthday-reminder", month: 1, day: 18,
+      copy: {
+        en: (d, t) => t ? "babe_prince's birthday today (Jan 18)!" : `babe_prince's birthday (Jan 18): ${d}d left`,
+        ko: (d, t) => t ? "babe_prince 생일 축하해요 (1월 18일)!" : `babe_prince 생일 (1월 18일): ${d}일 남음`,
+        es: (d, t) => t ? "¡Hoy es cumpleaños de babe_prince (18 ene)!" : `cumpleaños de babe_prince (18 ene): faltan ${d}d`,
+      },
+    },
+    {
+      id: "babe-birthday-reminder", month: 1, day: 30,
+      copy: {
+        en: (d, t) => t ? "babe_princess' birthday today (Jan 30)!" : `babe_princess' birthday (Jan 30): ${d}d left`,
+        ko: (d, t) => t ? "babe_princess 생일 축하해요 (1월 30일)!" : `babe_princess 생일 (1월 30일): ${d}일 남음`,
+        es: (d, t) => t ? "¡Hoy es el cumpleaños de babe_princess (30 ene)!" : `cumpleaños de babe_princess (30 ene): faltan ${d}d`,
+      },
+    },
+  ];
+  const MSG = {
+    en: { today: "Happy Anniversary! (Mar 2) — Raul & Sua 💕", next: (y, d) => `Our beautiful journey continues... ${y}y · ${d}d to Mar 2 💕` },
+    ko: { today: "기념일 축하해요! (3월 2일) — 라울 & 수아 💕", next: (y, d) => `우리의 아름다운 여정이 계속됩니다... ${y}주년 · 3월 2일까지 ${d}일 💕` },
+    es: { today: "¡Feliz aniversario! (2 mar) — Raul & Sua 💕", next: (y, d) => `Nuestro viaje continúa... ${y}a · faltan ${d}d para el 2 mar 💕` },
+  };
+  const getSeoul = (now) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+      timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+    }).formatToParts(now).map((x) => [x.type, x.value]));
+    return { year: +p.year, month: +p.month, day: +p.day, hour: +p.hour, minute: +p.minute, second: +p.second };
+  };
+  const dayIdx = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const ymdDiff = (n) => {
+    let y = n.year - START.year, m = n.month - START.month, d = n.day - START.day;
+    if (d < 0) { m -= 1; d += dim(n.month === 1 ? n.year - 1 : n.year, n.month === 1 ? 12 : n.month - 1); }
+    if (m < 0) { y -= 1; m += 12; }
+    return { years: Math.max(0, y), months: Math.max(0, m), days: Math.max(0, d) };
+  };
+  const getLang = () => {
+    const l = (document.documentElement.lang || "en").toLowerCase();
+    return l.startsWith("ko") ? "ko" : l.startsWith("es") ? "es" : "en";
+  };
+  const tick = () => {
+    const n = getSeoul(new Date()), lang = getLang(), ymd = ymdDiff(n);
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set("years", String(ymd.years)); set("months", String(ymd.months)); set("days", String(ymd.days));
+    set("hours", String(n.hour).padStart(2, "0")); set("minutes", String(n.minute).padStart(2, "0")); set("seconds", String(n.second).padStart(2, "0"));
+    const today = dayIdx(n.year, n.month, n.day);
+    let ay = n.year, aIdx = dayIdx(ay, ANNIVERSARY.month, ANNIVERSARY.day);
+    if (today > aIdx) { ay += 1; aIdx = dayIdx(ay, ANNIVERSARY.month, ANNIVERSARY.day); }
+    const msgEl = document.getElementById("love-anniversary-message");
+    if (msgEl) { const c = MSG[lang] || MSG.en; msgEl.textContent = (aIdx - today) === 0 ? c.today : c.next(Math.max(1, ay - START.year), aIdx - today); }
+    for (const b of BIRTHDAYS) {
+      const el = document.getElementById(b.id); if (!el) continue;
+      let ty = n.year, tIdx = dayIdx(ty, b.month, b.day);
+      if (today > tIdx) { ty += 1; tIdx = dayIdx(ty, b.month, b.day); }
+      const diff = tIdx - today;
+      el.classList.toggle("is-birthday-today", diff === 0);
+      el.textContent = (b.copy[lang] || b.copy.en)(diff, diff === 0);
+    }
+  };
+  tick();
+  window.setInterval(tick, 1000);
+  new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
+<script id="still-counter-guard">
+(() => {
+  const lockStill = () => {
+    const targets = document.querySelectorAll(
+      ".love-counter-section, #love-anniversary-message, .anniversary-message, .time-box, #days"
+    );
+    targets.forEach((el) => {
+      el.classList.remove("reveal", "is-hidden", "fade-out", "blink", "pulse");
+      el.style.animation = "none";
+      el.style.transition = "none";
+      el.style.opacity = "1";
+      el.style.transform = "none";
+    });
+  };
+  lockStill();
+  document.addEventListener("DOMContentLoaded", lockStill);
+  window.addEventListener("load", () => {
+    lockStill();
+    setTimeout(lockStill, 300);
+  });
+})();
+</script>
+<script id="romantic-touches-script">
+(() => {
+  const TZ = "Asia/Seoul";
+  const NOTES = {
+    en: [
+      "Every quiet moment with you feels like coming home.",
+      "From February 14 to March 2 and every day after, you are my favorite place.",
+      "Thank you for your patience, your laugh, and the warmth you bring into my life.",
+      "Even across busy days, my first thought is always you.",
+    ],
+    ko: [
+      "너와 함께하는 모든 조용한 순간이 집에 돌아온 것 같아요.",
+      "2월 14일부터 3월 2일, 그리고 그 이후의 모든 날까지 내 가장 좋아하는 사람은 너야.",
+      "너의 다정함과 웃음, 그리고 내 삶에 불어넣어 준 온기에 고마워.",
+      "바쁜 하루 속에서도 가장 먼저 떠오르는 사람은 언제나 너야.",
+    ],
+    es: [
+      "Cada momento tranquilo contigo se siente como volver a casa.",
+      "Desde el 14 de febrero hasta el 2 de marzo y cada día después, eres mi lugar favorito.",
+      "Gracias por tu paciencia, tu risa y la calidez que traes a mi vida.",
+      "Incluso en los días más ocupados, mi primer pensamiento siempre eres tú.",
+    ],
+  };
+
+  function seoulYMD(now) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(now);
+    const m = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    return { year: +m.year, month: +m.month, day: +m.day };
+  }
+
+  function dayIdx(y, m, d) {
+    return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  }
+
+  function langKey() {
+    const l = (document.documentElement.lang || "en").toLowerCase();
+    return l.startsWith("ko") ? "ko" : l.startsWith("es") ? "es" : "en";
+  }
+
+  function render() {
+    const now = seoulYMD(new Date());
+    const today = dayIdx(now.year, now.month, now.day);
+    const lang = langKey();
+
+    const noteEl = document.getElementById("daily-love-note");
+    if (noteEl) {
+      const pool = NOTES[lang] || NOTES.en;
+      noteEl.textContent = pool[Math.abs(today) % pool.length];
+    }
+
+    let prevYear = now.month < 3 || (now.month === 3 && now.day < 2) ? now.year - 1 : now.year;
+    if (prevYear < 2026) prevYear = 2026;
+    const prevIdx = dayIdx(prevYear, 3, 2);
+    const nextIdx = dayIdx(prevYear + 1, 3, 2);
+    const pct = Math.max(0, Math.min(100, ((today - prevIdx) / Math.max(1, nextIdx - prevIdx)) * 100));
+
+    const fill = document.getElementById("anniversary-progress-fill");
+    const cap = document.getElementById("anniversary-progress-caption");
+    if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+    if (cap) {
+      const rem = Math.max(0, nextIdx - today);
+      if (lang === "ko") cap.textContent = `다음 3월 2일 기념일까지 ${pct.toFixed(0)}% 진행 (${rem}일 남음)`;
+      else if (lang === "es") cap.textContent = `${pct.toFixed(0)}% hacia el próximo 2 de marzo (${rem}d restantes)`;
+      else cap.textContent = `${pct.toFixed(0)}% toward the next March 2 anniversary (${rem}d left)`;
+    }
+  }
+
+  render();
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
+<script id="next-special-moment-updater">
+(() => {
+  const TZ = "Asia/Seoul";
+  const EVENTS = [
+    { month: 1, day: 18, en: "babe_prince's birthday", ko: "babe_prince 생일", es: "cumpleaños de babe_prince" },
+    { month: 1, day: 30, en: "babe_princess' birthday", ko: "babe_princess 생일", es: "cumpleaños de babe_princess" },
+    { month: 3, day: 2,  en: "March 2 anniversary", ko: "3월 2일 기념일", es: "aniversario del 2 de marzo" },
+  ];
+  const seoulYMD = (d) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+      timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(d).map((x) => [x.type, x.value]));
+    return { y: +p.year, m: +p.month, d: +p.day };
+  };
+  const idx = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  const render = () => {
+    const el = document.getElementById("next-special-moment");
+    if (!el) return;
+    const now = seoulYMD(new Date());
+    const today = idx(now.y, now.m, now.d);
+    const lang = (document.documentElement.lang || "en").toLowerCase();
+    const key = lang.startsWith("ko") ? "ko" : lang.startsWith("es") ? "es" : "en";
+    let best = null;
+    for (const ev of EVENTS) {
+      let ty = now.y, tIdx = idx(ty, ev.month, ev.day);
+      if (today > tIdx) { ty += 1; tIdx = idx(ty, ev.month, ev.day); }
+      const diff = tIdx - today;
+      if (!best || diff < best.diff) best = { diff, label: ev[key] };
+    }
+    if (!best) return;
+    if (key === "ko") el.textContent = best.diff === 0 ? `오늘: ${best.label}` : `가장 가까운 날: ${best.label} (${best.diff}일 남음)`;
+    else if (key === "es") el.textContent = best.diff === 0 ? `Hoy: ${best.label}` : `Próximo momento: ${best.label} (faltan ${best.diff}d)`;
+    else el.textContent = best.diff === 0 ? `Today: ${best.label}` : `Up next: ${best.label} (${best.diff}d left)`;
+  };
+  render();
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
+<script id="open-when-script">
+(() => {
+  document.querySelectorAll(".open-when-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.dataset.target || "");
+      if (!panel) return;
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      panel.hidden = expanded;
+      const sign = btn.lastElementChild;
+      if (sign) sign.textContent = expanded ? "+" : "−";
+    });
+  });
+})();
+</script>
 </body>
 </html>
