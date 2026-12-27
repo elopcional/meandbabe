@@ -1,6 +1,10 @@
+  const hrefAttr = link.getAttribute('href');
+  if (!hrefAttr || hrefAttr === '#') return;
+  let linkURL;
+  try { linkURL = new URL(hrefAttr, window.location.href); } catch { return; }
 
 const currentPage = decodeURIComponent(
-    window.location.pathname.split("/").pop()
+linkURL.pathname.split('/').pop()
 );
 
 document.querySelectorAll("#mainNavigation .nav-link").forEach(link => {
