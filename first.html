@@ -24,6 +24,41 @@
     <script type="module" src="scroll-reveal.js"></script>
     <link rel="stylesheet" href="./homepage-slideshow.css">
     <link rel="stylesheet" href="./homepage-ambient-bg.css">
+<style id="homepage-journey-enhancements">/* homepage-journey-css-start */
+  .birthday-reminders-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 0.9rem;
+  }
+  .birthday-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+  }
+  .birthday-chip--mine {
+    background: rgba(14, 116, 144, 0.42);
+    color: #e0f2fe;
+    border: 1px solid rgba(125, 211, 252, 0.65);
+  }
+  .birthday-chip--babe {
+    background: rgba(154, 52, 18, 0.42);
+    color: #ffedd5;
+    border: 1px solid rgba(253, 186, 116, 0.65);
+  }
+  .birthday-chip.is-birthday-today {
+    background: linear-gradient(110deg, rgba(255, 77, 141, 0.65), rgba(255, 215, 102, 0.65));
+    color: #fff;
+    border-color: rgba(255, 245, 200, 0.95);
+    box-shadow: 0 0 18px rgba(255, 77, 141, 0.45);
+  }
+/* homepage-journey-css-end */</style>
 </head>
 
 <body style="
@@ -139,8 +174,6 @@
 
     <script src="./homepage-slideshow.js" defer></script>
     <script src="./homepage-fireworks.js" defer></script>
-</body>
-
 <!-- ================================== -->
     <!-- LANGUAGE SELECTOR -->
     <!-- ================================== -->
@@ -201,6 +234,8 @@
 
     <div class="love-counter-container">
 
+        <div class="time-box"><span id="years">0</span><small data-translate="years">Years</small></div>
+        <div class="time-box"><span id="months">0</span><small data-translate="months">Months</small></div>
         <div class="time-box">
             <span id="days">0</span>
             <small>Days</small>
@@ -226,6 +261,10 @@
     <p id="love-anniversary-message" class="anniversary-message">
         Our beautiful journey continues... 💕
     </p>
+    <div id="birthday-reminders" class="birthday-reminders-strip" aria-live="polite">
+        <span id="my-birthday-reminder" class="birthday-chip birthday-chip--mine">My birthday (Jan 18): ...</span>
+        <span id="babe-birthday-reminder" class="birthday-chip birthday-chip--babe">Sua's birthday (Jan 30): ...</span>
+    </div>
 
     <p class="love-counter-footer">
         Raul & Sua — Two different stories, one beautiful journey.
@@ -420,5 +459,76 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="javascriptLanguage.js"></script>
 <script type="module" src="welcomePopup.js"></script>
 <script type="module" src="thecount.js"></script>
+<script id="homepage-journey-updater">
+(() => {
+  const TIME_ZONE = "Asia/Seoul";
+  const START = { year: 2026, month: 3, day: 2 };
+  const ANNIVERSARY = { month: 3, day: 2 };
+  const BIRTHDAYS = [
+    {
+      id: "my-birthday-reminder", month: 1, day: 18,
+      copy: {
+        en: (d, t) => t ? "My birthday today (Jan 18)!" : `My birthday (Jan 18): ${d}d left`,
+        ko: (d, t) => t ? "내 생일 축하해요 (1월 18일)!" : `내 생일 (1월 18일): ${d}일 남음`,
+        es: (d, t) => t ? "¡Hoy es mi cumpleaños (18 ene)!" : `Mi cumpleaños (18 ene): faltan ${d}d`,
+      },
+    },
+    {
+      id: "babe-birthday-reminder", month: 1, day: 30,
+      copy: {
+        en: (d, t) => t ? "Sua's birthday today (Jan 30)!" : `Sua's birthday (Jan 30): ${d}d left`,
+        ko: (d, t) => t ? "수아 생일 축하해요 (1월 30일)!" : `수아 생일 (1월 30일): ${d}일 남음`,
+        es: (d, t) => t ? "¡Hoy es el cumpleaños de Sua (30 ene)!" : `Cumpleaños de Sua (30 ene): faltan ${d}d`,
+      },
+    },
+  ];
+  const MSG = {
+    en: { today: "Happy Anniversary! (Mar 2) — Raul & Sua 💕", next: (y, d) => `Our beautiful journey continues... ${y}y · ${d}d to Mar 2 💕` },
+    ko: { today: "기념일 축하해요! (3월 2일) — 라울 & 수아 💕", next: (y, d) => `우리의 아름다운 여정이 계속됩니다... ${y}주년 · 3월 2일까지 ${d}일 💕` },
+    es: { today: "¡Feliz aniversario! (2 mar) — Raul & Sua 💕", next: (y, d) => `Nuestro viaje continúa... ${y}a · faltan ${d}d para el 2 mar 💕` },
+  };
+  const getSeoul = (now) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+      timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+    }).formatToParts(now).map((x) => [x.type, x.value]));
+    return { year: +p.year, month: +p.month, day: +p.day, hour: +p.hour, minute: +p.minute, second: +p.second };
+  };
+  const dayIdx = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const ymdDiff = (n) => {
+    let y = n.year - START.year, m = n.month - START.month, d = n.day - START.day;
+    if (d < 0) { m -= 1; d += dim(n.month === 1 ? n.year - 1 : n.year, n.month === 1 ? 12 : n.month - 1); }
+    if (m < 0) { y -= 1; m += 12; }
+    return { years: Math.max(0, y), months: Math.max(0, m), days: Math.max(0, d) };
+  };
+  const getLang = () => {
+    const l = (document.documentElement.lang || "en").toLowerCase();
+    return l.startsWith("ko") ? "ko" : l.startsWith("es") ? "es" : "en";
+  };
+  const tick = () => {
+    const n = getSeoul(new Date()), lang = getLang(), ymd = ymdDiff(n);
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set("years", String(ymd.years)); set("months", String(ymd.months)); set("days", String(ymd.days));
+    set("hours", String(n.hour).padStart(2, "0")); set("minutes", String(n.minute).padStart(2, "0")); set("seconds", String(n.second).padStart(2, "0"));
+    const today = dayIdx(n.year, n.month, n.day);
+    let ay = n.year, aIdx = dayIdx(ay, ANNIVERSARY.month, ANNIVERSARY.day);
+    if (today > aIdx) { ay += 1; aIdx = dayIdx(ay, ANNIVERSARY.month, ANNIVERSARY.day); }
+    const msgEl = document.getElementById("love-anniversary-message");
+    if (msgEl) { const c = MSG[lang] || MSG.en; msgEl.textContent = (aIdx - today) === 0 ? c.today : c.next(Math.max(1, ay - START.year), aIdx - today); }
+    for (const b of BIRTHDAYS) {
+      const el = document.getElementById(b.id); if (!el) continue;
+      let ty = n.year, tIdx = dayIdx(ty, b.month, b.day);
+      if (today > tIdx) { ty += 1; tIdx = dayIdx(ty, b.month, b.day); }
+      const diff = tIdx - today;
+      el.classList.toggle("is-birthday-today", diff === 0);
+      el.textContent = (b.copy[lang] || b.copy.en)(diff, diff === 0);
+    }
+  };
+  tick();
+  window.setInterval(tick, 1000);
+  new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
 </body>
 </html>
