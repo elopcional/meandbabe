@@ -21,6 +21,145 @@
     <link rel="stylesheet" href="scroll-reveal.css">
     <script type="module" src="scroll-reveal.js"></script>
     <link rel="stylesheet" href="./multicolor-bg.css">
+<style id="anniversary-upcoming-effect">
+  .anniversary-upcoming-row {
+    position: relative;
+    background: linear-gradient(
+      110deg,
+      rgba(255, 105, 180, 0.16) 0%,
+      rgba(255, 215, 102, 0.22) 45%,
+      rgba(167, 139, 250, 0.18) 100%
+    );
+    background-size: 220% 220%;
+    animation: anniversaryShimmer 6s ease-in-out infinite;
+    box-shadow: inset 0 0 0 1px rgba(255, 215, 130, 0.35),
+                0 0 18px rgba(255, 105, 180, 0.2);
+  }
+  .anniversary-upcoming-row td {
+    padding-top: 0.9rem !important;
+    padding-bottom: 0.9rem !important;
+    vertical-align: middle;
+  }
+  .anniversary-label {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .upcoming-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #fff8e7;
+    background: linear-gradient(135deg, #ff4d8d, #ffb347);
+    box-shadow: 0 0 0 0 rgba(255, 77, 141, 0.55);
+    animation: upcomingPulse 2.4s ease-out infinite;
+    white-space: nowrap;
+  }
+  .upcoming-heart {
+    display: inline-block;
+    font-size: 0.95rem;
+    animation: heartBeat 1.8s ease-in-out infinite;
+  }
+  @keyframes anniversaryShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  @keyframes upcomingPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 77, 141, 0.55); }
+    70%  { box-shadow: 0 0 0 10px rgba(255, 77, 141, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 77, 141, 0); }
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    20%      { transform: scale(1.28); }
+    40%      { transform: scale(1); }
+    60%      { transform: scale(1.2); }
+  }
+  @media (max-width: 576px) {
+    .anniversary-upcoming-row td {
+      padding: 0.7rem 0.5rem !important;
+      font-size: 0.92rem;
+    }
+    .upcoming-badge {
+      padding: 0.28rem 0.65rem;
+      font-size: 0.8rem;
+      gap: 0.3rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anniversary-upcoming-row,
+    .upcoming-badge,
+    .upcoming-heart {
+      animation: none;
+    }
+  }
+
+  .upcoming-countdown {
+    margin-left: 0.35rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: rgba(20, 14, 28, 0.38);
+    color: #fff;
+  }
+  .anniversary-upcoming-row.is-anniversary-today {
+    background: linear-gradient(110deg, rgba(255, 77, 141, 0.38), rgba(255, 215, 102, 0.42), rgba(167, 139, 250, 0.36));
+    box-shadow: inset 0 0 0 1px rgba(255, 235, 170, 0.75), 0 0 26px rgba(255, 77, 141, 0.45);
+  }
+/* couple-origin-start */
+  .couple-origin-row {
+    background: linear-gradient(
+      110deg,
+      rgba(255, 182, 193, 0.14) 0%,
+      rgba(255, 224, 150, 0.18) 55%,
+      rgba(255, 120, 175, 0.12) 100%
+    );
+    box-shadow: inset 0 0 0 1px rgba(255, 220, 150, 0.28);
+  }
+  .couple-origin-row td {
+    padding-top: 0.85rem !important;
+    padding-bottom: 0.85rem !important;
+    vertical-align: middle;
+  }
+  .couple-origin-label {
+    font-weight: 700;
+  }
+  .couple-origin-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #fff6e5;
+    background: rgba(255, 120, 170, 0.26);
+    border: 1px solid rgba(255, 222, 158, 0.45);
+    white-space: nowrap;
+  }
+  .couple-origin-tag {
+    padding: 0.08rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: rgba(20, 14, 28, 0.36);
+    color: #ffe8b3;
+  }
+  @media (max-width: 576px) {
+    .couple-origin-row td {
+      padding: 0.7rem 0.5rem !important;
+      font-size: 0.92rem;
+    }
+    .couple-origin-pill {
+      padding: 0.24rem 0.58rem;
+      font-size: 0.8rem;
+    }
+  }
+/* couple-origin-end */</style>
 </head>
 
 <body class="multicolor-story-bg">
@@ -248,11 +387,16 @@
                                 <td>21-02-2026</td>
                             </tr>
 
-                            <tr>
-                                <td data-translate="dayWeBecameCouple">
+                            <tr class="couple-origin-row">
+                                <td class="couple-origin-label" data-translate="dayWeBecameCouple">
                                     The day we became a couple
                                 </td>
-                                <td>02-03-2026</td>
+                                <td>
+                                    <span class="couple-origin-pill">
+                                        <span>02-03-2026</span>
+                                        <span class="couple-origin-tag">Day 0</span>
+                                    </span>
+                                </td>
                             </tr>
 
                             <tr>
@@ -265,9 +409,15 @@
                                 <td>January 18</td>
                             </tr>
 
-                            <tr>
-                                <td data-translate="ourAnniversary">Our anniversary</td>
-                                <td data-translate="upcoming">Upcoming</td>
+                            <tr class="anniversary-upcoming-row">
+                                <td class="anniversary-label" data-translate="ourAnniversary">Our anniversary</td>
+                                <td>
+                                    <span class="upcoming-badge">
+                                        <span class="upcoming-heart" aria-hidden="true">♥</span>
+                                        <span id="anniversaryStatusText" data-translate="upcoming">Upcoming</span>
+                                        <span id="anniversaryCountdown" class="upcoming-countdown" aria-live="polite"></span>
+                                    </span>
+                                </td>
                             </tr>
 
                         </tbody>
@@ -350,14 +500,13 @@
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-</body>
-</html>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    
 
     <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    
 
 
 <script>
@@ -393,6 +542,108 @@ document.addEventListener("DOMContentLoaded", function () {
      <script src="first.JS"></script>
 <script src="translations1.js"></script>
 <script src="javascriptLanguage.js"></script>
+
+<script id="anniversary-auto-updater">
+(() => {
+  const START_YEAR = 2026;
+  const ANNIV_MONTH = 3; // March (from 02-03-2026)
+  const ANNIV_DAY = 2;
+  const TIME_ZONE = "Asia/Seoul";
+
+  const row = document.querySelector(".anniversary-upcoming-row");
+  const statusEl = document.getElementById("anniversaryStatusText");
+  const countdownEl = document.getElementById("anniversaryCountdown");
+  if (!row || !statusEl) return;
+
+  function getTimeZoneYMD(date, timeZone) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(date);
+
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    return {
+      year: Number(map.year),
+      month: Number(map.month),
+      day: Number(map.day),
+    };
+  }
+
+  function toUtcDayIndex(year, month, day) {
+    return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+  }
+
+  function getCurrentLang() {
+    const htmlLang = (document.documentElement.lang || "en").toLowerCase();
+    if (htmlLang.startsWith("ko")) return "ko";
+    if (htmlLang.startsWith("es")) return "es";
+    return "en";
+  }
+
+  const COPY = {
+    en: {
+      today: "Happy Anniversary!",
+      todayBadge: "Today",
+      upcoming: "Upcoming",
+      countdown: (days, years) => `${days}d · ${years}y`,
+    },
+    ko: {
+      today: "기념일 축하해요!",
+      todayBadge: "오늘",
+      upcoming: "다가오는 날",
+      countdown: (days, years) => `${days}일 · ${years}주년`,
+    },
+    es: {
+      today: "¡Feliz aniversario!",
+      todayBadge: "Hoy",
+      upcoming: "Próximo",
+      countdown: (days, years) => `${days}d · ${years}a`,
+    },
+  };
+
+  function updateAnniversaryState() {
+    const nowYMD = getTimeZoneYMD(new Date(), TIME_ZONE);
+    const todayIdx = toUtcDayIndex(nowYMD.year, nowYMD.month, nowYMD.day);
+
+    let targetYear = Math.max(START_YEAR, nowYMD.year);
+    let targetIdx = toUtcDayIndex(targetYear, ANNIV_MONTH, ANNIV_DAY);
+
+    if (todayIdx > targetIdx) {
+      targetYear += 1;
+      targetIdx = toUtcDayIndex(targetYear, ANNIV_MONTH, ANNIV_DAY);
+    }
+
+    const diffDays = targetIdx - todayIdx;
+    const yearsCount = Math.max(1, targetYear - START_YEAR);
+    const lang = getCurrentLang();
+    const t = COPY[lang] || COPY.en;
+
+    if (diffDays === 0) {
+      row.classList.add("is-anniversary-today");
+      statusEl.textContent = t.today;
+      if (countdownEl) countdownEl.textContent = t.todayBadge;
+      return;
+    }
+
+    row.classList.remove("is-anniversary-today");
+    statusEl.textContent = t.upcoming;
+    if (countdownEl) {
+      countdownEl.textContent = t.countdown(diffDays, yearsCount);
+    }
+  }
+
+  updateAnniversaryState();
+  window.setInterval(updateAnniversaryState, 60 * 60 * 1000);
+
+  const langObserver = new MutationObserver(updateAnniversaryState);
+  langObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+})();
+</script>
 
 </body>
 </html>
