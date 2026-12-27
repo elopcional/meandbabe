@@ -356,7 +356,71 @@
       transform: none;
     }
   }
-/* first-date-end */</style>
+/* first-date-end *//* couple-heading-start */
+  .couple-heading-pill {
+    position: relative;
+    display: inline-block;
+    padding: 0.5rem 1.35rem;
+    border-radius: 999px;
+    background: rgba(20, 14, 28, 0.72);
+    color: #fff8eb;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.9rem;
+    z-index: 0;
+    box-shadow: 0 0 18px rgba(255, 77, 141, 0.25);
+    animation: coupleHeadingGlow 3.2s ease-in-out infinite;
+  }
+  .couple-heading-pill::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 999px;
+    padding: 2px;
+    background: linear-gradient(
+      120deg,
+      #ff4d8d,
+      #ffd766,
+      #a78bfa,
+      #ff75a0,
+      #ffd766
+    );
+    background-size: 260% 260%;
+    animation: coupleHeadingRing 4.5s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+  }
+  @keyframes coupleHeadingRing {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes coupleHeadingGlow {
+    0%, 100% {
+      box-shadow: 0 0 16px rgba(255, 77, 141, 0.24),
+                  0 0 28px rgba(255, 215, 102, 0.14);
+    }
+    50% {
+      box-shadow: 0 0 26px rgba(255, 77, 141, 0.48),
+                  0 0 42px rgba(255, 215, 102, 0.30);
+    }
+  }
+  @media (max-width: 576px) {
+    .couple-heading-pill {
+      padding: 0.4rem 1rem;
+      font-size: 1.05rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .couple-heading-pill,
+    .couple-heading-pill::before {
+      animation: none;
+    }
+  }
+/* couple-heading-end */</style>
 </head>
 
 <body class="multicolor-story-bg">
@@ -548,9 +612,7 @@
                 </div>
 
 
-                <h3 data-translate="becameCoupleTitle">
-                    The day we became a couple
-                </h3>
+                <h3 class="couple-heading-pill" data-translate="becameCoupleTitle">The day we became a couple</h3>
 
                 <div class="image-container couple-photo-spotlight">
                     <img src="./pictures/image6.PNG"
