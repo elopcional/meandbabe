@@ -289,22 +289,30 @@
     text-shadow: 0 0 10px rgba(255, 209, 102, 0.5), 0 2px 5px rgba(0, 0, 0, 0.75);
   }
 /* brilliant-dates-home-end */</style>
+<style id="single-bg-perf-style">/* single-bg-perf-start */
+  /* Smooth scrolling: single static homepage photo, no slideshow/fireworks/fixed-bg */
+  #homepage-photo-slideshow,
+  .homepage-slideshow,
+  #homepage-fireworks-canvas,
+  .homepage-fireworks {
+    display: none !important;
+  }
+  body {
+    background-attachment: scroll !important;
+  }
+  .love-counter-container .time-box,
+  .love-note-card,
+  .open-when-card,
+  .birthday-chip {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+/* single-bg-perf-end */</style>
 </head>
 
-<body style="
-    background-image: url('./pictures/first page.JPEG');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    min-height: 100vh;
-" class="homepage-ambient-active">
-    <div id="homepage-photo-slideshow" class="homepage-slideshow" aria-hidden="true">
-        <div class="homepage-slide"></div>
-        <div class="homepage-slide"></div>
+<body style="background-color: #140d1d; background-image: linear-gradient(rgba(16, 10, 26, 0.42), rgba(16, 10, 26, 0.58)), url(\'./pictures/first page.JPEG\'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: scroll; min-height: 100vh;" class="">
+<div class="homepage-slide"></div>
     </div>
-    <canvas id="homepage-fireworks-canvas" class="homepage-fireworks" aria-hidden="true"></canvas>
-
 <!-- MAIN PAGE HEADING -->
 <header class="main-page-heading">
     <h1 data-translate="home">
@@ -401,9 +409,6 @@
 </div>
 
 <script src="music-player.js"></script>
-
-    <script src="./homepage-slideshow.js" defer></script>
-    <script src="./homepage-fireworks.js" defer></script>
 <!-- ================================== -->
     <!-- LANGUAGE SELECTOR -->
     <!-- ================================== -->
