@@ -159,7 +159,66 @@
       font-size: 0.8rem;
     }
   }
-/* couple-origin-end */</style>
+/* couple-origin-end *//* couple-photo-start */
+  .image-container.couple-photo-spotlight {
+    position: relative;
+    padding: 0.55rem;
+    border-radius: 18px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 77, 141, 0.42),
+      rgba(255, 215, 102, 0.48),
+      rgba(167, 139, 250, 0.36)
+    );
+    box-shadow: 0 12px 32px rgba(255, 77, 141, 0.25),
+                0 0 0 1px rgba(255, 232, 179, 0.55);
+  }
+  .image-container.couple-photo-spotlight img {
+    display: block;
+    width: 100%;
+    border-radius: 13px;
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+  .image-container.couple-photo-spotlight:hover img {
+    transform: scale(1.015);
+    filter: brightness(1.04) saturate(1.08);
+  }
+  .couple-photo-badge {
+    position: absolute;
+    top: 1.05rem;
+    right: 1.05rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fff8e7;
+    background: rgba(20, 14, 28, 0.78);
+    border: 1px solid rgba(255, 222, 158, 0.65);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+  @media (max-width: 576px) {
+    .image-container.couple-photo-spotlight {
+      padding: 0.4rem;
+      border-radius: 14px;
+    }
+    .couple-photo-badge {
+      top: 0.8rem;
+      right: 0.8rem;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.58rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .image-container.couple-photo-spotlight img {
+      transition: none;
+    }
+    .image-container.couple-photo-spotlight:hover img {
+      transform: none;
+    }
+  }
+/* couple-photo-end */</style>
 </head>
 
 <body class="multicolor-story-bg">
@@ -353,9 +412,10 @@
                     The day we became a couple
                 </h3>
 
-                <div class="image-container">
+                <div class="image-container couple-photo-spotlight">
                     <img src="./pictures/image6.PNG"
                          alt="The day we became a couple">
+                    <span class="couple-photo-badge">02-03-2026 ♥</span>
                 </div>
 
 
