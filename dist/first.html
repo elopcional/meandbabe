@@ -19,6 +19,8 @@
 <style id="polaroid-strip-style">.pinned-memories-section{max-width:860px;margin:2.25rem auto 1rem;padding:0 1rem}.pinned-memories-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;display:grid}.polaroid-card{color:#241926;background:#fffaf2;border-radius:10px;padding:.65rem .65rem 1rem;text-decoration:none;transition:transform .2s;display:block;box-shadow:0 14px 30px #00000047}.polaroid-card:hover{transform:translateY(-4px)}.polaroid-card img{object-fit:cover;border-radius:6px;width:100%;height:170px;display:block}.polaroid-caption{text-align:center;margin-top:.6rem;font-size:.92rem;font-weight:700}.next-moment-line{color:#ffe9b8;margin-top:.65rem;font-size:.9rem;font-weight:600}</style>
 <style id="open-when-style">.open-when-section{max-width:860px;margin:1.5rem auto 1.25rem;padding:0 1rem}.open-when-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem;display:grid}.open-when-card{color:#fff8ee;text-align:left;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:#1810229e;border:1px solid #ffe0b259;border-radius:16px;padding:.95rem 1.1rem}.open-when-toggle{color:#ffd79a;cursor:pointer;background:0 0;border:0;justify-content:space-between;align-items:center;width:100%;padding:0;font-size:.95rem;font-weight:700;display:flex}.open-when-body{color:#fff8eeeb;margin-top:.65rem;font-size:.9rem;line-height:1.5}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}</style>
 <style id="brilliant-dates-home-style">.love-counter-container{flex-wrap:wrap;justify-content:center;gap:.9rem}.love-counter-container .time-box{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);min-width:92px;opacity:1!important;background:#100a1acc!important;border:1.5px solid #ffe096d9!important;border-radius:16px!important;padding:.85rem 1.05rem!important;transition:none!important;animation:none!important;transform:none!important;box-shadow:0 8px 24px #00000061,0 0 18px #ffd1663d,inset 0 0 12px #ffe8aa1a!important}.love-counter-container .time-box span,#years,#months,#days,#hours,#minutes,#seconds{font-variant-numeric:tabular-nums;color:#fff6c2!important;text-shadow:0 0 10px #ffd666b8,0 2px 6px #000000bf!important;opacity:1!important;font-size:clamp(1.9rem,3.6vw,2.55rem)!important;font-weight:800!important;line-height:1.05!important;transition:none!important;animation:none!important}.love-counter-container .time-box small{letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 4px #000c;margin-top:.3rem;color:#ffe9b8!important;font-size:.76rem!important;font-weight:700!important}.birthday-chip{text-shadow:0 1px 4px #000000a6;box-shadow:0 6px 18px #00000047;padding:.45rem 1rem!important;font-size:.94rem!important;font-weight:700!important}.birthday-chip--mine{color:#f0f9ff!important;background:#085676db!important;border:1.5px solid #7dd3fcf2!important;box-shadow:0 0 14px #38bdf859,0 6px 18px #00000047!important}.birthday-chip--babe{color:#fff7ed!important;background:#922e10db!important;border:1.5px solid #fdba74f2!important;box-shadow:0 0 14px #fb923c59,0 6px 18px #00000047!important}#next-special-moment{text-shadow:0 0 10px #ffd16680,0 2px 5px #000000bf;color:#fff3b0!important;font-size:.98rem!important;font-weight:800!important}</style>
+<style id="single-bg-perf-style"></style>
+<style id="single-bg-perf-style">#homepage-photo-slideshow,.homepage-slideshow,#homepage-fireworks-canvas,.homepage-fireworks{display:none!important}body{background-attachment:scroll!important}.love-counter-container .time-box,.love-note-card,.open-when-card,.birthday-chip{-webkit-backdrop-filter:none!important}</style>
   <script type="module" crossorigin src="./assets/scroll-reveal-CGJK9w_-.js"></script>
   <script type="module" crossorigin src="./assets/thecount-vGFJfBB0.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/scroll-reveal-D7DVnhKt.css">
@@ -28,20 +30,9 @@
   <link rel="stylesheet" crossorigin href="./assets/music-player-BSlcQpaB.css">
 </head>
 
-<body style="
-    background-image: url('./assets/first%20page-DCsgO6d5.JPEG');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    min-height: 100vh;
-" class="homepage-ambient-active">
-    <div id="homepage-photo-slideshow" class="homepage-slideshow" aria-hidden="true">
-        <div class="homepage-slide"></div>
-        <div class="homepage-slide"></div>
+<body style="background-color: #140d1d; background-image: linear-gradient(rgba(16, 10, 26, 0.38), rgba(16, 10, 26, 0.56)), url('./assets/mmmm-DJLUSEY9.jpeg'); background-size: cover; background-position: center 22%; background-repeat: no-repeat; background-attachment: scroll; min-height: 100vh;" class="">
+<div class="homepage-slide"></div>
     </div>
-    <canvas id="homepage-fireworks-canvas" class="homepage-fireworks" aria-hidden="true"></canvas>
-
 <!-- MAIN PAGE HEADING -->
 <header class="main-page-heading">
     <h1 data-translate="home">
@@ -138,9 +129,6 @@
 </div>
 
 <script src="music-player.js"></script>
-
-    <script src="./homepage-slideshow.js" defer></script>
-    <script src="./homepage-fireworks.js" defer></script>
 <!-- ================================== -->
     <!-- LANGUAGE SELECTOR -->
     <!-- ================================== -->
