@@ -423,7 +423,36 @@
       animation: none;
     }
   }
-/* couple-heading-end */</style>
+/* couple-heading-end *//* birthday-countdown-start */
+  .birthday-countdown {
+    display: inline-block;
+    margin-left: 0.45rem;
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: rgba(20, 14, 28, 0.42);
+    color: #fff6e5;
+    border: 1px solid rgba(255, 222, 158, 0.4);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  tr.is-birthday-today {
+    background: linear-gradient(
+      110deg,
+      rgba(255, 77, 141, 0.34),
+      rgba(255, 215, 102, 0.38),
+      rgba(167, 139, 250, 0.32)
+    );
+    box-shadow: inset 0 0 0 1px rgba(255, 235, 170, 0.75),
+                0 0 22px rgba(255, 77, 141, 0.35);
+  }
+  tr.is-birthday-today .birthday-countdown {
+    background: rgba(255, 77, 141, 0.45);
+    color: #fff;
+    border-color: rgba(255, 240, 190, 0.85);
+  }
+/* birthday-countdown-end */</style>
 </head>
 
 <body class="multicolor-story-bg">
@@ -666,12 +695,12 @@
 
                             <tr>
                                 <td data-translate="babeBirthday">Babe's birthday</td>
-                                <td>January 30</td>
+                                <td>January 30 January 30 <span id="babeBirthdayCountdown" class="birthday-countdown" aria-live="polite"></span></td>
                             </tr>
 
                             <tr>
                                 <td data-translate="myBirthday">My birthday</td>
-                                <td>January 18</td>
+                                <td>January 18 January 18 <span id="myBirthdayCountdown" class="birthday-countdown" aria-live="polite"></span></td>
                             </tr>
 
                             <tr class="anniversary-upcoming-row">
@@ -904,6 +933,92 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const langObserver = new MutationObserver(updateAnniversaryState);
   langObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+})();
+</script>
+
+<script id="birthday-countdown-updater">
+(() => {
+  const TIME_ZONE = "Asia/Seoul";
+  const BIRTHDAYS = [
+    { month: 1, day: 18, countdownId: "myBirthdayCountdown" },
+    { month: 1, day: 30, countdownId: "babeBirthdayCountdown" },
+  ];
+
+  const COPY = {
+    en: {
+      today: "Today!",
+      days: (d) => `${d}d left`,
+      tomorrow: "Tomorrow!",
+    },
+    ko: {
+      today: "오늘!",
+      days: (d) => `${d}일 남음`,
+      tomorrow: "내일!",
+    },
+    es: {
+      today: "¡Hoy!",
+      days: (d) => `faltan ${d}d`,
+      tomorrow: "¡Mañana!",
+    },
+  };
+
+  function getTimeZoneYMD(date, timeZone) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(date);
+    const map = Object.fromEntries(parts.map((pt) => [pt.type, pt.value]));
+    return { year: Number(map.year), month: Number(map.month), day: Number(map.day) };
+  }
+
+  function toUtcDayIndex(year, month, day) {
+    return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+  }
+
+  function getCurrentLang() {
+    const lang = (document.documentElement.lang || "en").toLowerCase();
+    if (lang.startsWith("ko")) return "ko";
+    if (lang.startsWith("es")) return "es";
+    return "en";
+  }
+
+  function updateBirthdays() {
+    const now = getTimeZoneYMD(new Date(), TIME_ZONE);
+    const todayIdx = toUtcDayIndex(now.year, now.month, now.day);
+    const lang = getCurrentLang();
+    const t = COPY[lang] || COPY.en;
+
+    for (const b of BIRTHDAYS) {
+      const el = document.getElementById(b.countdownId);
+      if (!el) continue;
+      const row = el.closest("tr");
+
+      let targetYear = now.year;
+      let targetIdx = toUtcDayIndex(targetYear, b.month, b.day);
+      if (todayIdx > targetIdx) {
+        targetYear += 1;
+        targetIdx = toUtcDayIndex(targetYear, b.month, b.day);
+      }
+
+      const diff = targetIdx - todayIdx;
+      if (row) row.classList.toggle("is-birthday-today", diff === 0);
+
+      if (diff === 0) el.textContent = t.today;
+      else if (diff === 1) el.textContent = t.tomorrow;
+      else el.textContent = t.days(diff);
+    }
+  }
+
+  updateBirthdays();
+  window.setInterval(updateBirthdays, 60 * 60 * 1000);
+
+  const observer = new MutationObserver(updateBirthdays);
+  observer.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["lang"],
   });
