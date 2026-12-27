@@ -126,6 +126,50 @@
     color: rgba(255, 248, 238, 0.88);
   }
 /* romantic-touches-end */</style>
+<style id="polaroid-strip-style">/* polaroid-strip-start */
+  .pinned-memories-section {
+    max-width: 860px;
+    margin: 2.25rem auto 1rem;
+    padding: 0 1rem;
+  }
+  .pinned-memories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.1rem;
+  }
+  .polaroid-card {
+    display: block;
+    text-decoration: none;
+    background: #fffaf2;
+    color: #241926;
+    padding: 0.65rem 0.65rem 1rem;
+    border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease;
+  }
+  .polaroid-card:hover {
+    transform: translateY(-4px);
+  }
+  .polaroid-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+  .polaroid-caption {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .next-moment-line {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    color: #ffe9b8;
+    font-weight: 600;
+  }
+/* polaroid-strip-end */</style>
 </head>
 
 <body style="
@@ -332,6 +376,7 @@
         <span id="my-birthday-reminder" class="birthday-chip birthday-chip--mine">babe_prince's birthday (Jan 18): ...</span>
         <span id="babe-birthday-reminder" class="birthday-chip birthday-chip--babe">babe_princess' birthday (Jan 30): ...</span>
     </div>
+    <p id="next-special-moment" class="next-moment-line" aria-live="polite"></p>
     <div class="anniversary-progress-wrap" aria-label="Progress to next anniversary">
         <div class="anniversary-progress-track">
             <div id="anniversary-progress-fill" class="anniversary-progress-fill"></div>
@@ -373,6 +418,24 @@
     </div>
 
 </div>
+
+<section id="pinned-memories" class="pinned-memories-section" aria-label="Pinned memories">
+    <div class="pinned-memories-grid">
+        <a class="polaroid-card" href="OurloveStory.html">
+            <img src="./pictures/met for the first time.jpg" alt="First time meeting">
+            <div class="polaroid-caption">First Met · Feb 14</div>
+        </a>
+        <a class="polaroid-card" href="Memories&Galery.html">
+            <img src="./pictures/first date.jpeg" alt="Our first date">
+            <div class="polaroid-caption">First Date · Keepsake</div>
+        </a>
+        <a class="polaroid-card" href="OurSpecialDates.html">
+            <img src="./pictures/image6.PNG" alt="Day 0 anniversary memory">
+            <div class="polaroid-caption">Day 0 · Mar 2, 2026</div>
+        </a>
+    </div>
+</section>
+
 
   <!-- Footer -->
     <p class="gallery-closing">
@@ -698,6 +761,44 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  render();
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
+<script id="next-special-moment-updater">
+(() => {
+  const TZ = "Asia/Seoul";
+  const EVENTS = [
+    { month: 1, day: 18, en: "babe_prince's birthday", ko: "babe_prince 생일", es: "cumpleaños de babe_prince" },
+    { month: 1, day: 30, en: "babe_princess' birthday", ko: "babe_princess 생일", es: "cumpleaños de babe_princess" },
+    { month: 3, day: 2,  en: "March 2 anniversary", ko: "3월 2일 기념일", es: "aniversario del 2 de marzo" },
+  ];
+  const seoulYMD = (d) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+      timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(d).map((x) => [x.type, x.value]));
+    return { y: +p.year, m: +p.month, d: +p.day };
+  };
+  const idx = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  const render = () => {
+    const el = document.getElementById("next-special-moment");
+    if (!el) return;
+    const now = seoulYMD(new Date());
+    const today = idx(now.y, now.m, now.d);
+    const lang = (document.documentElement.lang || "en").toLowerCase();
+    const key = lang.startsWith("ko") ? "ko" : lang.startsWith("es") ? "es" : "en";
+    let best = null;
+    for (const ev of EVENTS) {
+      let ty = now.y, tIdx = idx(ty, ev.month, ev.day);
+      if (today > tIdx) { ty += 1; tIdx = idx(ty, ev.month, ev.day); }
+      const diff = tIdx - today;
+      if (!best || diff < best.diff) best = { diff, label: ev[key] };
+    }
+    if (!best) return;
+    if (key === "ko") el.textContent = best.diff === 0 ? `오늘: ${best.label}` : `가장 가까운 날: ${best.label} (${best.diff}일 남음)`;
+    else if (key === "es") el.textContent = best.diff === 0 ? `Hoy: ${best.label}` : `Próximo momento: ${best.label} (faltan ${best.diff}d)`;
+    else el.textContent = best.diff === 0 ? `Today: ${best.label}` : `Up next: ${best.label} (${best.diff}d left)`;
+  };
   render();
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
