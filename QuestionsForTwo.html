@@ -75,6 +75,26 @@
     border: 1px solid rgba(255, 224, 163, 0.68);
   }
 /* questions-image-highlight-end */</style>
+<style id="questions-scroll-toggle-style">/* questions-scroll-toggle-start */
+  /* Scroll-triggered appear / disappear for Questions for Two cards */
+  .conversation-section .question-card {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    transition: opacity 0.45s ease, transform 0.45s ease, box-shadow 0.25s ease;
+    will-change: opacity, transform;
+  }
+  .conversation-section .question-card.is-in-view {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .conversation-section .question-card {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+/* questions-scroll-toggle-end */</style>
 </head>
 
 <body class="multicolor-story-bg">
@@ -184,7 +204,7 @@
 
         <!-- Main Image -->
         <div class="image-container">
-            <img src="./pictures/KakaoTalk_Photo_2026-12-27-19-45-39 001.jpg" alt="Raul and Sua — Questions for Two" loading="eager" decoding="async">
+            <img src="./pictures/k1.jpeg" alt="Raul and Sua — Questions for Two" loading="eager" decoding="async">
             <span class="questions-image-badge" data-translate="questionsPhotoBadge">💕 Us · Raul &amp; Sua</span>
         
         </div>
@@ -458,5 +478,30 @@ document.addEventListener("DOMContentLoaded", function () {
 <!-- Bootstrap JavaScript -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
+<script id="questions-scroll-toggle-script">
+(() => {
+  const cards = Array.from(document.querySelectorAll(".conversation-section .question-card"));
+  if (!cards.length) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    cards.forEach((el) => el.classList.add("is-in-view"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+      });
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -6% 0px",
+    }
+  );
+
+  cards.forEach((card) => observer.observe(card));
+})();
+</script>
 </body>
 </html>
