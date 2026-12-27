@@ -218,7 +218,84 @@
       transform: none;
     }
   }
-/* couple-photo-end */</style>
+/* couple-photo-end *//* first-met-start */
+  .image-container.first-met-miracle {
+    position: relative;
+    padding: 0.55rem;
+    border-radius: 18px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 245, 200, 0.58),
+      rgba(186, 230, 253, 0.48),
+      rgba(233, 213, 255, 0.52)
+    );
+    box-shadow: 0 0 28px rgba(255, 240, 180, 0.34),
+                0 0 56px rgba(186, 230, 253, 0.22),
+                0 0 0 1px rgba(255, 250, 230, 0.72);
+    animation: miracleAura 5.5s ease-in-out infinite;
+  }
+  .image-container.first-met-miracle img {
+    display: block;
+    width: 100%;
+    border-radius: 13px;
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+  .image-container.first-met-miracle:hover img {
+    transform: scale(1.015);
+    filter: brightness(1.05) saturate(1.06);
+  }
+  .first-met-badge {
+    position: absolute;
+    top: 1.05rem;
+    left: 1.05rem;
+    padding: 0.26rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fffdf5;
+    background: rgba(18, 22, 38, 0.76);
+    border: 1px solid rgba(255, 244, 200, 0.72);
+    box-shadow: 0 0 14px rgba(255, 240, 180, 0.28);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+  @keyframes miracleAura {
+    0%, 100% {
+      box-shadow: 0 0 24px rgba(255, 240, 180, 0.30),
+                  0 0 48px rgba(186, 230, 253, 0.18),
+                  0 0 0 1px rgba(255, 250, 230, 0.65);
+    }
+    50% {
+      box-shadow: 0 0 36px rgba(255, 240, 180, 0.50),
+                  0 0 68px rgba(216, 180, 254, 0.30),
+                  0 0 0 1px rgba(255, 252, 240, 0.90);
+    }
+  }
+  @media (max-width: 576px) {
+    .image-container.first-met-miracle {
+      padding: 0.4rem;
+      border-radius: 14px;
+    }
+    .first-met-badge {
+      top: 0.8rem;
+      left: 0.8rem;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.58rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .image-container.first-met-miracle {
+      animation: none;
+    }
+    .image-container.first-met-miracle img {
+      transition: none;
+    }
+    .image-container.first-met-miracle:hover img {
+      transform: none;
+    }
+  }
+/* first-met-end */</style>
 </head>
 
 <body class="multicolor-story-bg">
@@ -392,9 +469,10 @@
                     The day we first met
                 </h3>
 
-                <div class="image-container">
+                <div class="image-container first-met-miracle">
                     <img src="./pictures/met for the first time.jpg"
                          alt="On the day we first met">
+                    <span class="first-met-badge">✨ 14-02-2026</span>
                 </div>
 
 
