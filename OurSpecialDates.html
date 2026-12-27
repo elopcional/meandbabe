@@ -359,14 +359,16 @@
 /* first-date-end *//* couple-heading-start */
   .couple-heading-pill {
     position: relative;
-    display: inline-block;
+    display: table;
+    width: fit-content;
+    margin: 0 auto 0.9rem auto;
     padding: 0.5rem 1.35rem;
     border-radius: 999px;
+    text-align: center;
     background: rgba(20, 14, 28, 0.72);
     color: #fff8eb;
     font-weight: 700;
     letter-spacing: 0.02em;
-    margin-bottom: 0.9rem;
     z-index: 0;
     box-shadow: 0 0 18px rgba(255, 77, 141, 0.25);
     animation: coupleHeadingGlow 3.2s ease-in-out infinite;
@@ -410,6 +412,7 @@
   }
   @media (max-width: 576px) {
     .couple-heading-pill {
+      margin: 0 auto 0.8rem auto;
       padding: 0.4rem 1rem;
       font-size: 1.05rem;
     }
