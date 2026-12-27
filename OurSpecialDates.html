@@ -452,7 +452,57 @@
     color: #fff;
     border-color: rgba(255, 240, 190, 0.85);
   }
-/* birthday-countdown-end */</style>
+/* birthday-countdown-end *//* birthday-colors-start */
+  tr.birthday-row-mine {
+    background: linear-gradient(
+      110deg,
+      rgba(56, 189, 248, 0.18) 0%,
+      rgba(129, 140, 248, 0.15) 60%,
+      rgba(56, 189, 248, 0.10) 100%
+    );
+    box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.42);
+  }
+  tr.birthday-row-mine td:first-child {
+    color: #bae6fd;
+    font-weight: 700;
+  }
+  tr.birthday-row-mine .birthday-countdown {
+    background: rgba(14, 116, 144, 0.55);
+    color: #e0f2fe;
+    border-color: rgba(125, 211, 252, 0.72);
+  }
+
+  tr.birthday-row-babe {
+    background: linear-gradient(
+      110deg,
+      rgba(251, 146, 60, 0.20) 0%,
+      rgba(244, 114, 182, 0.18) 60%,
+      rgba(251, 146, 60, 0.11) 100%
+    );
+    box-shadow: inset 0 0 0 1px rgba(253, 186, 116, 0.48);
+  }
+  tr.birthday-row-babe td:first-child {
+    color: #fed7aa;
+    font-weight: 700;
+  }
+  tr.birthday-row-babe .birthday-countdown {
+    background: rgba(154, 52, 18, 0.55);
+    color: #ffedd5;
+    border-color: rgba(253, 186, 116, 0.75);
+  }
+
+  tr.birthday-row-mine.is-birthday-today,
+  tr.birthday-row-babe.is-birthday-today {
+    background: linear-gradient(
+      110deg,
+      rgba(255, 77, 141, 0.36),
+      rgba(255, 215, 102, 0.42),
+      rgba(167, 139, 250, 0.36)
+    );
+    box-shadow: inset 0 0 0 1px rgba(255, 235, 170, 0.8),
+                0 0 24px rgba(255, 77, 141, 0.38);
+  }
+/* birthday-colors-end */</style>
 </head>
 
 <body class="multicolor-story-bg">
@@ -681,7 +731,7 @@
                                 <td>21-02-2026</td>
                             </tr>
 
-                            <tr class="couple-origin-row">
+                            <tr class="couple-origin-row birthday-row-mine birthday-row-babe">
                                 <td class="couple-origin-label" data-translate="dayWeBecameCouple">
                                     The day we became a couple
                                 </td>
