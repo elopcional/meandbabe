@@ -502,7 +502,58 @@
     box-shadow: inset 0 0 0 1px rgba(255, 235, 170, 0.8),
                 0 0 24px rgba(255, 77, 141, 0.38);
   }
-/* birthday-colors-end */</style>
+/* birthday-colors-end *//* birthday-visible-start */
+  .birthday-countdown {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: 0.5rem;
+    padding: 0.16rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    visibility: visible !important;
+    opacity: 1 !important;
+    white-space: nowrap;
+  }
+  tr.birthday-row-mine {
+    background: linear-gradient(
+      110deg,
+      rgba(56, 189, 248, 0.20) 0%,
+      rgba(129, 140, 248, 0.16) 60%,
+      rgba(56, 189, 248, 0.12) 100%
+    );
+    box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.45);
+  }
+  tr.birthday-row-mine td:first-child {
+    color: #bae6fd;
+    font-weight: 700;
+  }
+  tr.birthday-row-mine .birthday-countdown {
+    background: rgba(14, 116, 144, 0.78);
+    color: #f0f9ff;
+    border: 1px solid rgba(125, 211, 252, 0.85);
+  }
+  tr.birthday-row-babe {
+    background: linear-gradient(
+      110deg,
+      rgba(251, 146, 60, 0.22) 0%,
+      rgba(244, 114, 182, 0.18) 60%,
+      rgba(251, 146, 60, 0.12) 100%
+    );
+    box-shadow: inset 0 0 0 1px rgba(253, 186, 116, 0.50);
+  }
+  tr.birthday-row-babe td:first-child {
+    color: #fed7aa;
+    font-weight: 700;
+  }
+  tr.birthday-row-babe .birthday-countdown {
+    background: rgba(154, 52, 18, 0.78);
+    color: #fff7ed;
+    border: 1px solid rgba(253, 186, 116, 0.85);
+  }
+/* birthday-visible-end */</style>
 </head>
 
 <body class="multicolor-story-bg">
@@ -993,41 +1044,26 @@ document.addEventListener("DOMContentLoaded", function () {
 (() => {
   const TIME_ZONE = "Asia/Seoul";
   const BIRTHDAYS = [
-    { month: 1, day: 18, countdownId: "myBirthdayCountdown" },
-    { month: 1, day: 30, countdownId: "babeBirthdayCountdown" },
+    { month: 1, day: 18, countdownId: "myBirthdayCountdown", rowClass: "birthday-row-mine", labels: ["January 18", "1월 18일", "18 de enero"] },
+    { month: 1, day: 30, countdownId: "babeBirthdayCountdown", rowClass: "birthday-row-babe", labels: ["January 30", "1월 30일", "30 de enero"] },
   ];
 
   const COPY = {
-    en: {
-      today: "Today!",
-      days: (d) => `${d}d left`,
-      tomorrow: "Tomorrow!",
-    },
-    ko: {
-      today: "오늘!",
-      days: (d) => `${d}일 남음`,
-      tomorrow: "내일!",
-    },
-    es: {
-      today: "¡Hoy!",
-      days: (d) => `faltan ${d}d`,
-      tomorrow: "¡Mañana!",
-    },
+    en: { today: "Today!", tomorrow: "Tomorrow!", days: (d) => `${d}d left` },
+    ko: { today: "오늘!", tomorrow: "내일!", days: (d) => `${d}일 남음` },
+    es: { today: "¡Hoy!", tomorrow: "¡Mañana!", days: (d) => `faltan ${d}d` },
   };
 
-  function getTimeZoneYMD(date, timeZone) {
+  function getTimeZoneYMD(dateObj, timeZone) {
     const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).formatToParts(date);
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(dateObj);
     const map = Object.fromEntries(parts.map((pt) => [pt.type, pt.value]));
     return { year: Number(map.year), month: Number(map.month), day: Number(map.day) };
   }
 
-  function toUtcDayIndex(year, month, day) {
-    return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+  function toUtcDayIndex(y, m, d) {
+    return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
   }
 
   function getCurrentLang() {
@@ -1037,16 +1073,33 @@ document.addEventListener("DOMContentLoaded", function () {
     return "en";
   }
 
+  function ensureCountdownSpan(b) {
+    let el = document.getElementById(b.countdownId);
+    if (el) return el;
+    const rows = Array.from(document.querySelectorAll("table.dates-table tr, tr"));
+    const match = rows.find((tr) => b.labels.some((lbl) => tr.textContent.includes(lbl)));
+    if (!match) return null;
+    match.classList.add(b.rowClass);
+    const lastTd = match.querySelector("td:last-child");
+    if (!lastTd) return null;
+    el = document.createElement("span");
+    el.id = b.countdownId;
+    el.className = "birthday-countdown";
+    el.setAttribute("aria-live", "polite");
+    lastTd.appendChild(el);
+    return el;
+  }
+
   function updateBirthdays() {
     const now = getTimeZoneYMD(new Date(), TIME_ZONE);
     const todayIdx = toUtcDayIndex(now.year, now.month, now.day);
-    const lang = getCurrentLang();
-    const t = COPY[lang] || COPY.en;
+    const t = COPY[getCurrentLang()] || COPY.en;
 
     for (const b of BIRTHDAYS) {
-      const el = document.getElementById(b.countdownId);
+      const el = ensureCountdownSpan(b);
       if (!el) continue;
       const row = el.closest("tr");
+      if (row) row.classList.add(b.rowClass);
 
       let targetYear = now.year;
       let targetIdx = toUtcDayIndex(targetYear, b.month, b.day);
@@ -1057,21 +1110,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const diff = targetIdx - todayIdx;
       if (row) row.classList.toggle("is-birthday-today", diff === 0);
-
-      if (diff === 0) el.textContent = t.today;
-      else if (diff === 1) el.textContent = t.tomorrow;
-      else el.textContent = t.days(diff);
+      el.textContent = diff === 0 ? t.today : diff === 1 ? t.tomorrow : t.days(diff);
     }
   }
 
   updateBirthdays();
+  window.addEventListener("DOMContentLoaded", updateBirthdays);
+  window.addEventListener("load", () => {
+    updateBirthdays();
+    setTimeout(updateBirthdays, 250);
+  });
   window.setInterval(updateBirthdays, 60 * 60 * 1000);
 
   const observer = new MutationObserver(updateBirthdays);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["lang"],
-  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
 </script>
 
